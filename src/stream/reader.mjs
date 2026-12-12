@@ -46,9 +46,16 @@ export class StreamReader {
   }
 
   _decode(chunk) {
+    // 字符串分包直接返回；部分内嵌浏览器（headless-shell）的 TextDecoder
+    // 不接受字符串入参，只有真正的字节分包才走解码器。
     if (typeof chunk === 'string') return chunk;
     if (!this.decoder) this.decoder = new TextDecoder('utf-8');
-    return this.decoder.decode(chunk, { stream: true });
+    // 浏览器 fetch().arrayBuffer() 路径可能直接喂 Uint8Array；显式归一到
+    // 带偏移与长度的视图，兼容对 BufferSource 校验较严的实现。
+    const view = ArrayBuffer.isView(chunk)
+      ? new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength)
+      : chunk;
+    return this.decoder.decode(view, { stream: true });
   }
 
   // 喂入一个分包（字符串或字节）。返回本次新提交的手记录与当前残片长度。

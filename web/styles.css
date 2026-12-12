@@ -363,3 +363,47 @@ select:focus, input:focus, textarea:focus { outline: 2px solid rgba(31,111,235,.
   .branch-compare { grid-template-columns: 1fr; }
   .transport .btn { min-width: 72px; font-size: 13px; padding: 8px 6px; }
 }
+
+/* ---------- 局面征答 ---------- */
+.quiz-version-pill {
+  font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent-deep);
+  border: 1px solid #c4dbff; border-radius: 999px; padding: 4px 12px;
+}
+.quiz-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.8fr); gap: 18px; align-items: start; }
+.quiz-tip { margin: 10px 4px 0; font-size: 13px; color: var(--ink-soft); }
+.quiz-meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 10px 0 0; font-size: 13.5px; }
+.quiz-meta dt { color: var(--muted); }
+.quiz-meta dd { margin: 0; }
+.quiz-mark-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; margin-bottom: 12px; }
+.quiz-mark-chip {
+  font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+  background: var(--warn-soft); color: var(--warn); border: 1px solid #f0d49a;
+  border-radius: 999px; padding: 3px 10px;
+}
+.quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.quiz-actions.vertical { flex-direction: column; align-items: stretch; }
+.quiz-actions .btn { flex: 0 0 auto; }
+.quiz-stream-out { margin-top: 12px; max-height: 240px; overflow: auto; }
+.quiz-score { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+.quiz-score.good { color: var(--ok); }
+.quiz-score.warn { color: var(--warn); }
+.quiz-score.bad { color: var(--fail); }
+.quiz-result-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.quiz-result-table th, .quiz-result-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.quiz-result-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.quiz-sheet-list { margin: 0; padding-left: 18px; max-height: 220px; overflow: auto; }
+.quiz-sheet-item { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 13px; border-bottom: 1px dashed var(--line); }
+.quiz-sheet-item strong.good { color: var(--ok); }
+
+/* 棋盘征答标注层 */
+.quiz-mark { fill: rgba(255, 183, 41, 0.28); stroke: var(--warn); stroke-width: 2.4; pointer-events: none; }
+.quiz-mark-plain { fill: rgba(255, 183, 41, 0.28); stroke: var(--warn); }
+.quiz-mark-ok { fill: rgba(26, 138, 74, 0.22); stroke: var(--ok); stroke-width: 2.6; }
+.quiz-mark-bad { fill: rgba(210, 59, 59, 0.22); stroke: var(--fail); stroke-width: 2.6; }
+.quiz-mark-miss { fill: rgba(183, 110, 0, 0.18); stroke: var(--warn); stroke-width: 2.2; stroke-dasharray: 4 3; }
+.quiz-mark-x { font-weight: 800; pointer-events: none; }
+.quiz-mark-x.ok { fill: var(--ok); }
+.quiz-mark-x.bad { fill: var(--fail); }
+.quiz-mark-x.miss { fill: var(--warn); }
+@media (max-width: 1100px) { .quiz-grid { grid-template-columns: 1fr; } }

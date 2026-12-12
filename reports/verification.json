@@ -1,10 +1,10 @@
 {
   "ok": true,
   "totals": {
-    "checks": 92,
-    "passed": 92
+    "checks": 112,
+    "passed": 112
   },
-  "elapsedMs": 168.87025,
+  "elapsedMs": 133.637,
   "groups": [
     {
       "id": "streams",
@@ -948,6 +948,167 @@
           "name": "规则边界 · 提子手撤销后被提白子与计数精确还原",
           "ok": true,
           "detail": "提子后 W=1；撤销第5手后 B19=true W=1"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "五、局面征答：碎包答案键、残手不收卷、严格判分与旧卷冻结",
+      "checks": [
+        {
+          "name": "[single-capture/main] 碎包续送提取的已确认棋串/计分键与整谱解析一致（243 断口 + 逐字符）",
+          "ok": true,
+          "detail": "断口数=243，提子手=1，碎包/逐字符/整谱三路口键值逐字节相同；续送过程出现残片=true",
+          "metrics": {
+            "breaks": 243,
+            "captureHands": 1,
+            "pendingSeen": true
+          }
+        },
+        {
+          "name": "[single-capture/main] 连续提子标记内部切开后续送，多串分组次序不变",
+          "ok": true,
+          "detail": "本轨无多串提子，通用断口枚举已覆盖"
+        },
+        {
+          "name": "[multi-capture/main] 碎包续送提取的已确认棋串/计分键与整谱解析一致（313 断口 + 逐字符）",
+          "ok": true,
+          "detail": "断口数=313，提子手=1，碎包/逐字符/整谱三路口键值逐字节相同；续送过程出现残片=true",
+          "metrics": {
+            "breaks": 313,
+            "captureHands": 1,
+            "pendingSeen": true
+          }
+        },
+        {
+          "name": "[multi-capture/main] 连续提子标记内部切开后续送，多串分组次序不变",
+          "ok": true,
+          "detail": "含一手多串提子（如 11），'+'/';' 任意切开后重组的串分组与确认次序一致"
+        },
+        {
+          "name": "[no-capture/main] 碎包续送提取的已确认棋串/计分键与整谱解析一致（405 断口 + 逐字符）",
+          "ok": true,
+          "detail": "断口数=405，提子手=0，碎包/逐字符/整谱三路口键值逐字节相同；续送过程出现残片=true",
+          "metrics": {
+            "breaks": 405,
+            "captureHands": 0,
+            "pendingSeen": true
+          }
+        },
+        {
+          "name": "[no-capture/main] 连续提子标记内部切开后续送，多串分组次序不变",
+          "ok": true,
+          "detail": "本轨无多串提子，通用断口枚举已覆盖"
+        },
+        {
+          "name": "[branch-twins/main] 碎包续送提取的已确认棋串/计分键与整谱解析一致（439 断口 + 逐字符）",
+          "ok": true,
+          "detail": "断口数=439，提子手=0，碎包/逐字符/整谱三路口键值逐字节相同；续送过程出现残片=true",
+          "metrics": {
+            "breaks": 439,
+            "captureHands": 0,
+            "pendingSeen": true
+          }
+        },
+        {
+          "name": "[branch-twins/main] 连续提子标记内部切开后续送，多串分组次序不变",
+          "ok": true,
+          "detail": "本轨无多串提子，通用断口枚举已覆盖"
+        },
+        {
+          "name": "[branch-twins/A] 碎包续送提取的已确认棋串/计分键与整谱解析一致（439 断口 + 逐字符）",
+          "ok": true,
+          "detail": "断口数=439，提子手=1，碎包/逐字符/整谱三路口键值逐字节相同；续送过程出现残片=true",
+          "metrics": {
+            "breaks": 439,
+            "captureHands": 1,
+            "pendingSeen": true
+          }
+        },
+        {
+          "name": "[branch-twins/A] 连续提子标记内部切开后续送，多串分组次序不变",
+          "ok": true,
+          "detail": "本轨无多串提子，通用断口枚举已覆盖"
+        },
+        {
+          "name": "[branch-twins/B] 碎包续送提取的已确认棋串/计分键与整谱解析一致（439 断口 + 逐字符）",
+          "ok": true,
+          "detail": "断口数=439，提子手=1，碎包/逐字符/整谱三路口键值逐字节相同；续送过程出现残片=true",
+          "metrics": {
+            "breaks": 439,
+            "captureHands": 1,
+            "pendingSeen": true
+          }
+        },
+        {
+          "name": "[branch-twins/B] 连续提子标记内部切开后续送，多串分组次序不变",
+          "ok": true,
+          "detail": "本轨无多串提子，通用断口枚举已覆盖"
+        },
+        {
+          "name": "[single-capture] 手里只有残手时不提前收卷：提子行切断期间无答案键，闭合拒绝判分，续读后同键",
+          "ok": true,
+          "detail": "[{\"cut\":168,\"branch\":\"main\",\"keyBlocked\":true,\"finishRejected\":true},{\"cut\":165,\"branch\":\"main\",\"keyBlocked\":true,\"finishRejected\":true}]",
+          "metrics": {
+            "cuts": 2,
+            "captureSeq": 5
+          }
+        },
+        {
+          "name": "[multi-capture] 手里只有残手时不提前收卷：提子行切断期间无答案键，闭合拒绝判分，续读后同键",
+          "ok": true,
+          "detail": "[{\"cut\":327,\"branch\":\"main\",\"keyBlocked\":true,\"finishRejected\":true},{\"cut\":337,\"branch\":\"main\",\"keyBlocked\":true,\"finishRejected\":true},{\"cut\":334,\"branch\":\"main\",\"keyBlocked\":true,\"finishRejected\":true},{\"cut\":329,\"branch\":\"main\",\"keyBlocked\":true,\"finishRejected\":true}]",
+          "metrics": {
+            "cuts": 4,
+            "captureSeq": 11
+          }
+        },
+        {
+          "name": "[no-capture] 残手守卫（本谱无提子手，跳过）",
+          "ok": true,
+          "detail": "无提子手，不适用"
+        },
+        {
+          "name": "[branch-twins] 手里只有残手时不提前收卷：提子行切断期间无答案键，闭合拒绝判分，续读后同键",
+          "ok": true,
+          "detail": "[{\"cut\":317,\"branch\":\"A\",\"keyBlocked\":true,\"finishRejected\":true},{\"cut\":314,\"branch\":\"A\",\"keyBlocked\":true,\"finishRejected\":true}]",
+          "metrics": {
+            "cuts": 2,
+            "captureSeq": 11
+          }
+        },
+        {
+          "name": "征答 · 4 道题的题面均截在提子前一手，答案棋串在题面存活且计分键自洽",
+          "ok": true,
+          "detail": "题面网格、提子手落点、答案分组与 answerKey 全部一致",
+          "metrics": {
+            "quizzes": 4
+          }
+        },
+        {
+          "name": "征答 · 50 张紧挨活棋答卷全部含活棋误标且严格按实际被提棋串计分",
+          "ok": true,
+          "detail": "答卷=50，含噪卷=40（全部带活棋误标），满分卷=10；失败=0",
+          "metrics": {
+            "sheets": 50,
+            "noisy": 40,
+            "liveNoise": 40,
+            "fullMarkSheets": 10
+          }
+        },
+        {
+          "name": "征答 · 热路径批阅器与纯函数判分在 50 卷上结论逐卷一致",
+          "ok": true,
+          "detail": "score100/fullMarks/串级全对/tp/fp/fn 全部相同",
+          "metrics": {
+            "sheets": 50,
+            "mismatches": 0
+          }
+        },
+        {
+          "name": "征答 · 出题人事后改题，已交旧卷的答案快照与得分绝对不变（新版本只影响新卷）",
+          "ok": true,
+          "detail": "{\"旧卷版本\":1,\"当前题版本\":2,\"旧卷计分键不变\":true,\"旧卷分数\":100,\"重阅分数\":100,\"新卷按新版本满分\":true}"
         }
       ]
     }

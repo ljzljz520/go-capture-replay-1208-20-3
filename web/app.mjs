@@ -6,6 +6,7 @@ import { TreeDesk } from '/src/desk/timeline.mjs';
 import { tokenBreakInventory, halfCoordinateGuard, runVerification } from '/src/verify/verify-core.mjs';
 import { idxToLabel, xyToLabel } from '/src/go/coord.mjs';
 import { BoardView, renderStaticBoard } from '/web/board-view.mjs';
+import { QuizPanel } from '/web/quiz-app.mjs';
 
 const DATA_BASE = '/data';
 const enc = (v) => JSON.stringify(v);
@@ -31,6 +32,7 @@ const state = {
   checksReport: null,
   checksRunning: false,
   perfLoaded: false,
+  quizPanel: null,
 };
 
 // ---------------- 标签页 ----------------
@@ -100,6 +102,9 @@ async function boot() {
   await loadLayouts();
   loadStoredVerification();
   renderPerfIfNeeded();
+
+  state.quizPanel = new QuizPanel({ games: state.games, fetchText });
+  await state.quizPanel.init();
 
   await loadGame(state.gameOrder[0]);
   $('#labText').value = state.games.get(state.gameOrder[0]).text;

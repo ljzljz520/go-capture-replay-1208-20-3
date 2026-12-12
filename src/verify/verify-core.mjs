@@ -7,6 +7,7 @@ import { Board } from '../go/board.mjs';
 import { independentPlay } from '../go/independent-rules.mjs';
 import { labelToIdx, idxToLabel, BLACK, WHITE, COLOR_FROM_CHAR } from '../go/coord.mjs';
 import { SAMPLE_GAMES, mulberry32 } from '../fixtures/author.mjs';
+import { verifyQuizFeature } from './verify-quiz.mjs';
 
 const enc = (v) => JSON.stringify(v);
 const c3 = (c) => ({ black: c.black, white: c.white, total: c.total });
@@ -636,6 +637,22 @@ export async function runVerification(deps) {
 
   const ruleResult = verifyRuleBoundaries();
   groups.push({ id: 'rules', title: '四、规则边界与双引擎交叉', checks: ruleResult.checks });
+
+  // verify-quiz 内按同步方式取文本；这里统一走已 await 落盘的 textCache，
+  // 避免浏览器 fetch（Promise）被当作分包喂进 StreamReader。
+  const quizResult = verifyQuizFeature({
+    readText: (rel) => {
+      const file = rel.replace(/^records\//, '');
+      if (textCache[file] !== undefined) return textCache[file];
+      const v = deps.readText(rel);
+      if (typeof v?.then === 'function') {
+        throw new Error(`verify-quiz 需要同步文本，缓存未命中: ${rel}`);
+      }
+      return v;
+    },
+    games: SAMPLE_GAMES,
+  });
+  groups.push({ id: 'quiz', title: '五、局面征答：碎包答案键、残手不收卷、严格判分与旧卷冻结', checks: quizResult.checks });
 
   const allChecks = groups.flatMap((g) => g.checks);
   return {

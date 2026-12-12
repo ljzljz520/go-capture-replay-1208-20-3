@@ -5,12 +5,14 @@
   "description": "围棋接谱台：原始谱流碎包续读、提子回放、分支祖先溯源与百万手性能基线",
   "type": "module",
   "scripts": {
-    "fixtures": "node scripts/build-fixtures.mjs",
+    "fixtures": "node scripts/build-fixtures.mjs && node scripts/build-quiz-fixtures.mjs",
     "stress": "node scripts/build-stress.mjs",
-    "test": "node scripts/build-fixtures.mjs && node scripts/run-checks.mjs",
+    "test": "node scripts/build-fixtures.mjs && node scripts/build-quiz-fixtures.mjs && node scripts/run-checks.mjs",
     "check": "node scripts/run-checks.mjs",
     "bench": "node scripts/bench.mjs",
     "bench:dual": "BENCH_TAG=dual taskset -c 0,1 node scripts/bench.mjs",
+    "quiz:bench": "node scripts/quiz-bench.mjs",
+    "quiz:bench:dual": "BENCH_TAG=dual taskset -c 0,1 node scripts/quiz-bench.mjs",
     "serve": "node scripts/serve.mjs",
     "ui": "node scripts/ui-smoke.mjs"
   },

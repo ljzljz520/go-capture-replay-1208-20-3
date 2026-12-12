@@ -1,5 +1,5 @@
 // 浏览器端到端冒烟：用 Playwright + 无头 Chromium 打开接谱台，
-// 真实点击/切换/运行浏览器内 92 项自检，核对计数表、分支祖先、实验室与性能面板。
+// 真实点击/切换/运行浏览器内 112 项自检，核对计数表、分支祖先、实验室、局面征答与性能面板。
 //
 // 运行（本容器已用 --no-save 安装 playwright 并下载 chromium）：
 //   node scripts/ui-smoke.mjs
@@ -18,7 +18,8 @@ const BASE = process.env.UI_BASE ?? `http://127.0.0.1:${PORT}`;
 const CHROME_BIN = process.env.CHROME_BIN
   ?? ['/home/node/.cache/ms-playwright/chromium-1140/chrome-linux/chrome',
       '/root/.cache/ms-playwright/chromium-1140/chrome-linux/chrome']
-    .find((p) => existsSync(p));
+    .find((p) => existsSync(p))
+  ?? null;
 const CHROME_LD_PATH = process.env.CHROME_LD_PATH
   ?? (existsSync('/home/node/chrome-deps/root/usr/lib/aarch64-linux-gnu')
     ? '/home/node/chrome-deps/root/usr/lib/aarch64-linux-gnu:/home/node/chrome-deps/root/lib/aarch64-linux-gnu'
@@ -66,12 +67,13 @@ try {
   process.exit(2);
 }
 
-const browser = await playwright.chromium.launch({
+const launchOpts = {
   headless: true,
-  executablePath: CHROME_BIN,
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--lang=zh-CN'],
   env: { ...process.env, ...(CHROME_LD_PATH ? { LD_LIBRARY_PATH: CHROME_LD_PATH } : {}) },
-});
+};
+if (CHROME_BIN) launchOpts.executablePath = CHROME_BIN;
+const browser = await playwright.chromium.launch(launchOpts);
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const consoleErrors = [];
 const pageErrors = [];
@@ -188,7 +190,7 @@ try {
     (await page.textContent('#handPill')).includes('B') &&
     (await page.textContent('#curCaps')).replace(/\s/g, '').includes('D1+E1+F1'));
 
-  // ---------- 自检面板：40 摆盘 + 浏览器内 92 项 ----------
+  // ---------- 自检面板：40 摆盘 + 浏览器内 112 项 ----------
   await page.click('.tab[data-tab="checks"]');
   await page.waitForSelector('#layoutGrid .layout-card', { timeout: 10000 });
   check('40 处实体摆盘卡片全部渲染（含迷你 SVG）',
@@ -200,17 +202,18 @@ try {
 
   await page.click('#btnRunChecks');
   await page.waitForFunction(
-    () => document.querySelector('#checksSummary')?.textContent?.includes('92/92') &&
+    () => document.querySelector('#checksSummary')?.textContent?.includes('112/112') &&
           document.querySelector('#checksSummary')?.textContent?.includes('浏览器实时运行') &&
           document.querySelector('#checksSummary')?.textContent?.includes('1,778'),
     { timeout: 180000 },
   );
   await sleep(500);
   const failRows = await page.locator('#checkGroups .check-row.fail').count();
-  check('浏览器内实时运行 runVerification：92/92 通过且无失败行', failRows === 0, `failRows=${failRows}`);
+  check('浏览器内实时运行 runVerification：112/112 通过且无失败行', failRows === 0, `failRows=${failRows}`);
   check('核查汇总动态列出 1,778 个全字符两包切口', (await page.textContent('#checksSummary')).includes('全字符两包切口 1,778 个全部一致'));
   const groupHeaders = await page.locator('.check-group .cg-count').allTextContents();
-  check('四个核查分组计数齐全', groupHeaders.length === 4 && groupHeaders.every((t) => t.trim().startsWith(/\d+\/\d+/.exec(t)[0].split('/')[0] + '/')), groupHeaders.join(' | '));
+  const expectedCounts = ['31/31', '40/40', '17/17', '4/4', '20/20'];
+  check('五个核查分组计数齐全', groupHeaders.length === 5 && expectedCounts.every((c) => groupHeaders.some((t) => t.trim().startsWith(c))), groupHeaders.join(' | '));
   await page.screenshot({ path: join(ROOT, 'reports', 'ui-03-checks.png'), fullPage: true });
 
   // ---------- 谱流实验室 ----------
@@ -252,6 +255,83 @@ try {
     { timeout: 30000 },
   );
   check('固定 3 字符包长续读一致', true);
+
+  // ---------- 局面征答 ----------
+  await page.click('.tab[data-tab="quiz"]');
+  await page.waitForFunction(() => document.querySelectorAll('#quizSelect option').length === 4, { timeout: 10000 });
+  const quizCount = await page.locator('#quizSelect option').count();
+  check('征答下拉列出 4 道提子征答题', quizCount === 4, `quizCount=${quizCount}`);
+  await page.waitForSelector('#quizBoardMount svg circle.stone-black, #quizBoardMount svg circle.stone-white', { timeout: 10000 });
+  check('征答题面棋盘已渲染', await page.locator('#quizBoardMount svg circle.stone-black').count() >= 1);
+  check('题面显示提子手将落点提示环', await page.locator('#quizBoardMount svg circle.next-ring').count() === 1);
+
+  // 首题 single-capture seq5，答案 B19（列 B→x=1，行 19→y=0，idx=1）。
+  await page.selectOption('#quizSelect', 'q-single-capture-main-seq5');
+  await page.waitForFunction(() => document.querySelector('#quizMeta')?.textContent.includes('seq 5'), { timeout: 5000 });
+  // B19: label 列 B -> x=1, 行 19 -> y=0 => idx=1。计算该交点像素并点击。
+  const b19Box = await page.evaluate(() => {
+    const svg = document.querySelector('#quizBoardMount svg');
+    const rect = svg.getBoundingClientRect();
+    const VB = 720, MARGIN = 60, SIZE = 19;
+    const step = (VB - MARGIN * 2) / (SIZE - 1);
+    const x = 1, y = 0; // B19
+    const vx = MARGIN + x * step, vy = MARGIN + y * step;
+    return { clientX: rect.left + (vx / VB) * rect.width, clientY: rect.top + (vy / VB) * rect.height };
+  });
+  await page.mouse.click(b19Box.clientX, b19Box.clientY);
+  await page.waitForSelector('#quizBoardMount svg circle.quiz-mark', { timeout: 5000 });
+  check('点击 B19 后出现征答标注', (await page.locator('#quizMarks').textContent()).includes('B19'));
+
+  await page.click('#btnQuizSubmit');
+  await page.waitForSelector('#quizResultCard:not([hidden]) .quiz-score', { timeout: 5000 });
+  const perfectText = await page.textContent('#quizResultBody');
+  check('全对答卷判 100 分且整题满分', perfectText.includes('100 分') && perfectText.includes('整题满分'), perfectText.slice(0, 80));
+  check('满分卷 tp 含 B19 且无 fp/fn', perfectText.includes('B19') && !perfectText.match(/多标（fp）<\/th><td>(?!—)/));
+  check('批阅标注为绿色 ok', await page.locator('#quizBoardMount svg circle.quiz-mark-ok').count() === 1);
+
+  // 误标旁边活棋：点 A18（idx=19，题面上是黑棋活子，紧邻答案 B19）。
+  const a18Box = await page.evaluate(() => {
+    const svg = document.querySelector('#quizBoardMount svg');
+    const rect = svg.getBoundingClientRect();
+    const VB = 720, MARGIN = 60, SIZE = 19;
+    const step = (VB - MARGIN * 2) / (SIZE - 1);
+    const x = 0, y = 1; // A18
+    const vx = MARGIN + x * step, vy = MARGIN + y * step;
+    return { clientX: rect.left + (vx / VB) * rect.width, clientY: rect.top + (vy / VB) * rect.height };
+  });
+  await page.mouse.click(a18Box.clientX, a18Box.clientY);
+  await page.click('#btnQuizSubmit');
+  await page.waitForFunction(() => document.querySelector('#quizResultBody')?.textContent.includes('多标（fp）'), { timeout: 5000 });
+  const noisyText = await page.textContent('#quizResultBody');
+  check('误标紧挨活棋 A18 落入 fp 且分数下降', noisyText.includes('A18') && !noisyText.includes('100 分'), noisyText.slice(0, 100));
+  check('fp 明细识别为紧挨活棋误标', noisyText.includes('紧挨活棋误标'));
+  check('错误标注显示红色 bad', await page.locator('#quizBoardMount svg circle.quiz-mark-bad').count() >= 1);
+  await page.screenshot({ path: join(ROOT, 'reports', 'ui-05-quiz.png') });
+
+  // 实战回看视图。
+  await page.click('#quizViewSeg .seg-btn[data-mode="replay"]');
+  await page.waitForSelector('#quizBoardMount svg circle.ghost-ring', { timeout: 5000 });
+  check('实战回看显示提子后的被提虚环', await page.locator('#quizBoardMount svg circle.ghost-ring').count() >= 1);
+  await page.click('#quizViewSeg .seg-btn[data-mode="answer"]');
+
+  // 碎包续送演示。
+  await page.click('#btnQuizStreamDemo');
+  await page.waitForFunction(
+    () => document.querySelector('#quizStreamOut')?.textContent.includes('与题目计分键一致：true'),
+    { timeout: 15000 },
+  );
+  const streamText = await page.textContent('#quizStreamOut');
+  check('碎包演示：残手期无键、续读后与题目计分键一致',
+    streamText.includes('null（不收卷、不判分）') && streamText.includes('与题目计分键一致：true'));
+
+  // 改题后旧卷冻结：记录当前旧卷分数，改题，确认旧卷条目仍在且版本为 v1。
+  const beforeSheets = await page.locator('#quizSheetList .quiz-sheet-item').count();
+  await page.click('#btnQuizRevise');
+  await page.waitForFunction(() => document.querySelector('#quizVersionPill')?.textContent.includes('v2'), { timeout: 5000 });
+  const afterSheets = await page.locator('#quizSheetList .quiz-sheet-item').count();
+  const oldEntry = await page.locator('#quizSheetList .quiz-sheet-item').last().textContent();
+  check('改题产生 v2 且历史答卷数量不减少', (await page.textContent('#quizVersionPill')).includes('v2') && afterSheets === beforeSheets);
+  check('旧卷仍锁定 v1 版本', oldEntry.includes('v1'), oldEntry);
 
   // ---------- 性能面板 ----------
   await page.click('.tab[data-tab="perf"]');

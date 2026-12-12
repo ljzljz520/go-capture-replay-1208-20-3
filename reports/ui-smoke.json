@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "durationMs": 4191,
-  "browser": "playwright-chromium",
+  "durationMs": 4222,
+  "browser": "playwright-default",
   "base": "http://127.0.0.1:8137",
   "totals": {
-    "passed": 42,
-    "checks": 42
+    "passed": 56,
+    "checks": 56
   },
   "consoleErrors": [],
   "pageErrors": [],
@@ -24,7 +24,7 @@
     {
       "name": "棋子渐变填充挂载到本 SVG 渐变定义（不是空心环）",
       "ok": true,
-      "detail": "{\"ok\":true,\"id\":\"board-grad-41-b\"}"
+      "detail": "{\"ok\":true,\"id\":\"board-grad-42-b\"}"
     },
     {
       "name": "第 1 手落子前计数 0/0/0/361",
@@ -152,7 +152,7 @@
       "detail": ""
     },
     {
-      "name": "浏览器内实时运行 runVerification：92/92 通过且无失败行",
+      "name": "浏览器内实时运行 runVerification：112/112 通过且无失败行",
       "ok": true,
       "detail": "failRows=0"
     },
@@ -162,9 +162,9 @@
       "detail": ""
     },
     {
-      "name": "四个核查分组计数齐全",
+      "name": "五个核查分组计数齐全",
       "ok": true,
-      "detail": "31/31 | 40/40 | 17/17 | 4/4"
+      "detail": "31/31 | 40/40 | 17/17 | 4/4 | 20/20"
     },
     {
       "name": "实验室文本框已载入分支谱",
@@ -197,6 +197,76 @@
       "detail": ""
     },
     {
+      "name": "征答下拉列出 4 道提子征答题",
+      "ok": true,
+      "detail": "quizCount=4"
+    },
+    {
+      "name": "征答题面棋盘已渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "题面显示提子手将落点提示环",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "点击 B19 后出现征答标注",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全对答卷判 100 分且整题满分",
+      "ok": true,
+      "detail": "\n      \n        100 分 · 整题满分\n      \n      \n        棋串全对1 / 1 串\n        标对（tp）B19"
+    },
+    {
+      "name": "满分卷 tp 含 B19 且无 fp/fn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "批阅标注为绿色 ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "误标紧挨活棋 A18 落入 fp 且分数下降",
+      "ok": true,
+      "detail": "\n      \n        50 分\n      \n      \n        棋串全对1 / 1 串\n        标对（tp）B19\n        多标（fp）A18\n        其"
+    },
+    {
+      "name": "fp 明细识别为紧挨活棋误标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "错误标注显示红色 bad",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "实战回看显示提子后的被提虚环",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "碎包演示：残手期无键、续读后与题目计分键一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改题产生 v2 且历史答卷数量不减少",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧卷仍锁定 v1 版本",
+      "ok": true,
+      "detail": "\n        sheet-000001 · v1 · web-student-14068\n        100 分\n      "
+    },
+    {
       "name": "性能面板展示两份报告且双门槛均 PASS",
       "ok": true,
       "detail": "passBadges=2"
@@ -222,5 +292,5 @@
       "detail": ""
     }
   ],
-  "generatedAt": "2026-12-12T06:09:51.856Z"
+  "generatedAt": "2026-12-12T10:36:54.431Z"
 }

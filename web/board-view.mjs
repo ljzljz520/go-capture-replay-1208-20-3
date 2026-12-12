@@ -34,7 +34,8 @@ export function starPoints(size) {
 
 // 把盘面绘制进给定 <svg>（会清空原有内容）。
 // opts: { size, grid(Uint8Array|number[]), lastIdx, lastColor, ghosts:[{idx,c}],
-//         nextIdx, showCoords, showGhost, showLast, compact, onHover }
+//         nextIdx, showCoords, showGhost, showLast, compact, onHover,
+//         marks:[idx] 学员标注点, markState:Map(idx->'ok'|'bad'|'miss') 批阅标记 }
 export function renderBoardInto(svg, opts) {
   const {
     size = 19,
@@ -48,6 +49,8 @@ export function renderBoardInto(svg, opts) {
     showLast = true,
     compact = false,
     onHover = null,
+    marks = [],
+    markState = null,
   } = opts;
 
   while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -172,6 +175,29 @@ export function renderBoardInto(svg, opts) {
   }
   svg.appendChild(markerG);
 
+  // 征答标注层：学员标注的点用实心色块环；批阅后 ok/bad/miss 用绿/红/橙区分。
+  const markG = svgEl('g');
+  const markSet = new Set(marks);
+  for (const idx of markSet) {
+    const x = idx % size;
+    const y = Math.floor(idx / size);
+    const state = markState ? markState.get(idx) : null;
+    const cls = state ? `quiz-mark quiz-mark-${state}` : 'quiz-mark quiz-mark-plain';
+    markG.appendChild(svgEl('circle', { cx: px(x), cy: py(y), r: stoneR * 0.62, class: cls }));
+    if (state === 'ok' || state === 'bad') {
+      markG.appendChild(svgEl('text', {
+        x: px(x), y: py(y), 'text-anchor': 'middle', 'dominant-baseline': 'central',
+        class: `quiz-mark-x ${state}`, 'font-size': stoneR * 0.9,
+      }, state === 'ok' ? '✓' : '✗'));
+    } else if (state === 'miss') {
+      markG.appendChild(svgEl('text', {
+        x: px(x), y: py(y), 'text-anchor': 'middle', 'dominant-baseline': 'central',
+        class: 'quiz-mark-x miss', 'font-size': stoneR * 0.8,
+      }, '!'));
+    }
+  }
+  svg.appendChild(markG);
+
   // 悬停命中层（透明圆仅用于光标；命中计算在 BoardView 上统一处理）
   if (onHover) {
     const hitG = svgEl('g');
@@ -200,9 +226,10 @@ export function boardPointerHit(svg, clientX, clientY, size, compact = false) {
 }
 
 export class BoardView {
-  constructor(mount, { onHover = null } = {}) {
+  constructor(mount, { onHover = null, onCellClick = null } = {}) {
     this.mount = mount;
     this.onHover = onHover;
+    this.onCellClick = onCellClick;
     this.lastOpts = null;
     this.svg = document.createElementNS(SVG_NS, 'svg');
     this.svg.setAttribute('xmlns', SVG_NS);
@@ -216,6 +243,11 @@ export class BoardView {
       this.onHover({ ...hit, value: grid ? grid[hit.idx] ?? 0 : 0 });
     });
     this.svg.addEventListener('pointerleave', () => { if (this.onHover) this.onHover(null); });
+    this.svg.addEventListener('click', (e) => {
+      if (!this.onCellClick || !this.lastOpts) return;
+      const hit = boardPointerHit(this.svg, e.clientX, e.clientY, this.lastOpts.size ?? 19, false);
+      if (hit) this.onCellClick(hit);
+    });
   }
 
   update(opts) {

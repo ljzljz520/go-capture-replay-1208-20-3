@@ -17,6 +17,7 @@
     </div>
     <nav class="tabs" id="tabs">
       <button class="tab active" data-tab="desk">接谱回放</button>
+      <button class="tab" data-tab="quiz">局面征答</button>
       <button class="tab" data-tab="lab">谱流实验室</button>
       <button class="tab" data-tab="checks">自检 · 40 摆盘</button>
       <button class="tab" data-tab="perf">性能证据</button>
@@ -139,7 +140,75 @@
       </div>
     </section>
 
-    <!-- ============ 面板二：谱流实验室 ============ -->
+    <!-- ============ 面板二：局面征答 ============ -->
+    <section class="panel" id="panel-quiz">
+      <div class="toolbar">
+        <label class="field">
+          <span>征答题</span>
+          <select id="quizSelect" aria-label="选择征答题"></select>
+        </label>
+        <span class="quiz-version-pill" id="quizVersionPill">版本 v1</span>
+        <div class="toolbar-spacer"></div>
+        <span class="load-state" id="quizLoadState"></span>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="card board-card">
+          <div class="card-head">
+            <h2 id="quizBoardTitle">征答题面（提子前一手）</h2>
+            <div class="seg" id="quizViewSeg">
+              <button type="button" data-mode="answer" class="seg-btn active">答题盘面</button>
+              <button type="button" data-mode="replay" class="seg-btn">实战回看</button>
+            </div>
+          </div>
+          <div class="board-wrap">
+            <div id="quizBoardMount" class="board-mount"></div>
+          </div>
+          <div class="board-options">
+            <label><input type="checkbox" id="quizOptCoords" checked /> 坐标标记</label>
+            <span class="coord-readout" id="quizCoordReadout">在盘上点击交点，圈出你认为下一手会被提掉的棋串</span>
+          </div>
+          <p class="quiz-tip" id="quizTip">题面截于提子手的前一手：请直接在盘上标注接下来会被吃掉的棋串（可多次点击圈整串），再交卷。</p>
+        </div>
+
+        <aside class="side-col">
+          <div class="card">
+            <h2 id="quizTitle">题目</h2>
+            <dl class="quiz-meta" id="quizMeta"></dl>
+          </div>
+
+          <div class="card">
+            <h2>我的标注</h2>
+            <div id="quizMarks" class="quiz-mark-list"></div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary" id="btnQuizSubmit">交卷判分</button>
+              <button class="btn" id="btnQuizClear">清空重标</button>
+            </div>
+          </div>
+
+          <div class="card" id="quizResultCard" hidden>
+            <h2>判分结果</h2>
+            <div id="quizResultBody"></div>
+          </div>
+
+          <div class="card">
+            <h2>考务与流验证</h2>
+            <div class="quiz-actions vertical">
+              <button class="btn" id="btnQuizRevise">出题人改题（出新版本）</button>
+              <button class="btn" id="btnQuizStreamDemo">碎包续送答案键演示</button>
+            </div>
+            <div id="quizStreamOut" class="lab-result quiz-stream-out"></div>
+          </div>
+
+          <div class="card">
+            <h2>已交答卷（旧卷不随题改）</h2>
+            <ol class="quiz-sheet-list" id="quizSheetList"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 面板三：谱流实验室 ============ -->
     <section class="panel" id="panel-lab">
       <div class="lab-grid">
         <div class="card lab-input">
@@ -185,9 +254,9 @@
             半坐标冻结守卫、40 处实体摆盘逐格 + 双引擎交叉、裁判逐手台账与连续跳转、双旁支祖先、规则边界。
           </p>
         </div>
-        <button class="btn btn-primary btn-large" id="btnRunChecks">运行全部自检（92 项）</button>
+        <button class="btn btn-primary btn-large" id="btnRunChecks">运行全部自检（112 项）</button>
       </div>
-      <div id="checksSummary" class="checks-summary muted">尚未在本页运行；也可查看仓库已生成的 <code>reports/verification.json</code>（最近一次 Node 核查 92/92 通过）。</div>
+      <div id="checksSummary" class="checks-summary muted">尚未在本页运行；也可查看仓库已生成的 <code>reports/verification.json</code>（最近一次 Node 核查 112/112 通过）。</div>
       <div id="checkGroups" class="check-groups"></div>
 
       <div class="card layouts-card">
@@ -211,7 +280,7 @@
 npm run stress         # 生成 150 万手压力谱（约 64 MB，已在 data/stress/）
 npm run bench          # 本机基准：10 秒吃谱门槛 + 切换 P95 &lt; 45ms
 npm run bench:dual     # taskset -c 0,1 绑定两个 CPU 核复现双核量级环境
-npm test               # 重新生成夹具并运行 92 项正确性核查
+npm test               # 重新生成夹具并运行 112 项正确性核查
 npm run serve          # 启动 http://127.0.0.1:8123/ 打开本台</pre>
       </div>
     </section>

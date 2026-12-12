@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-12T10:37:19.341Z",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "linux",
+    "arch": "arm64",
+    "cpus": 10,
+    "cpuModel": "unknown",
+    "cpusAllowedList": "0-1",
+    "benchTag": "-dual"
+  },
+  "workload": {
+    "sheets": 6000,
+    "quizzes": 4,
+    "avgMarksPerSheet": 3.06
+  },
+  "grading": {
+    "localMs": 11.918,
+    "poolMs": 33.317,
+    "poolWorkers": 2,
+    "throughputPerSec": 180088,
+    "scoreDistribution": {
+      "0": 1200,
+      "17": 240,
+      "20": 120,
+      "25": 120,
+      "33": 480,
+      "50": 1440,
+      "60": 240,
+      "75": 600,
+      "80": 360,
+      "100": 1200
+    },
+    "localPoolParity": true,
+    "gateUnder1300Ms": true
+  },
+  "gate": {
+    "dualCore6000Under1_3s": true,
+    "pass": true
+  }
+}
