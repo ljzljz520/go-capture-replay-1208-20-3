@@ -1,0 +1,955 @@
+{
+  "ok": true,
+  "totals": {
+    "checks": 92,
+    "passed": 92
+  },
+  "elapsedMs": 168.87025,
+  "groups": [
+    {
+      "id": "streams",
+      "title": "一、原始谱流断口枚举与整段/碎包续读等价",
+      "checks": [
+        {
+          "name": "[single-capture] 全偏移断口两包续读（333 个断口）整读/碎读一致",
+          "ok": true,
+          "detail": "覆盖 333 个字符断口，全部得到相同落子号/被提棋串/确认次序",
+          "metrics": {
+            "offsets": 333,
+            "failures": 0
+          }
+        },
+        {
+          "name": "[single-capture] 逐字符碎包续读一致性",
+          "ok": true,
+          "detail": "334 个字符逐包喂入，规范化提交序列与整段完全相同"
+        },
+        {
+          "name": "[single-capture] 手号内部断口枚举（1 个）",
+          "ok": true,
+          "detail": "1/1 个手号断口续读一致",
+          "metrics": {
+            "class": "moveNo",
+            "breaks": 1,
+            "passed": 1
+          }
+        },
+        {
+          "name": "[single-capture] 提子坐标内部断口枚举（19 个）",
+          "ok": true,
+          "detail": "19/19 个提子坐标断口续读一致",
+          "metrics": {
+            "class": "coord",
+            "breaks": 19,
+            "passed": 19
+          }
+        },
+        {
+          "name": "[single-capture] 手闭合记号内部断口枚举（30 个）",
+          "ok": true,
+          "detail": "30/30 个手闭合记号断口续读一致",
+          "metrics": {
+            "class": "seal",
+            "breaks": 30,
+            "passed": 30
+          }
+        },
+        {
+          "name": "[single-capture] 流闭合记号内部断口枚举（10 个）",
+          "ok": true,
+          "detail": "10/10 个流闭合记号断口续读一致",
+          "metrics": {
+            "class": "close",
+            "breaks": 10,
+            "passed": 10
+          }
+        },
+        {
+          "name": "[single-capture] 半个坐标守卫（切在 A19 首字符后）盘面停在原地",
+          "ok": true,
+          "detail": "{\"label\":\"A19\",\"前缀完整H行\":0,\"半坐标时已提交手\":0,\"残片字符\":16,\"半刻盘面计数\":{\"black\":0,\"white\":0,\"empty\":361,\"total\":0},\"续读最终一致\":true,\"终盘一致\":true}",
+          "metrics": {
+            "label": "A19",
+            "cutAfterFirstChar": 1,
+            "completeHLinesInPrefix": 0,
+            "committedWhileHalf": 0,
+            "pendingChars": 16,
+            "boardCountsAtHalf": {
+              "black": 0,
+              "white": 0,
+              "empty": 361,
+              "total": 0
+            },
+            "boardFrozenAtHalf": true,
+            "finalCanonicalMatch": true,
+            "boardFinalMatch": true,
+            "pass": true
+          }
+        },
+        {
+          "name": "[single-capture] 半个坐标守卫（切在 B19 首字符后）盘面停在原地",
+          "ok": true,
+          "detail": "{\"label\":\"B19\",\"前缀完整H行\":1,\"半坐标时已提交手\":1,\"残片字符\":16,\"半刻盘面计数\":null,\"续读最终一致\":true,\"终盘一致\":true}",
+          "metrics": {
+            "label": "B19",
+            "cutAfterFirstChar": 1,
+            "completeHLinesInPrefix": 1,
+            "committedWhileHalf": 1,
+            "pendingChars": 16,
+            "boardCountsAtHalf": null,
+            "boardFrozenAtHalf": true,
+            "finalCanonicalMatch": true,
+            "boardFinalMatch": true,
+            "pass": true
+          }
+        },
+        {
+          "name": "[multi-capture] 全偏移断口两包续读（404 个断口）整读/碎读一致",
+          "ok": true,
+          "detail": "覆盖 404 个字符断口，全部得到相同落子号/被提棋串/确认次序",
+          "metrics": {
+            "offsets": 404,
+            "failures": 0
+          }
+        },
+        {
+          "name": "[multi-capture] 逐字符碎包续读一致性",
+          "ok": true,
+          "detail": "405 个字符逐包喂入，规范化提交序列与整段完全相同"
+        },
+        {
+          "name": "[multi-capture] 手号内部断口枚举（3 个）",
+          "ok": true,
+          "detail": "3/3 个手号断口续读一致",
+          "metrics": {
+            "class": "moveNo",
+            "breaks": 3,
+            "passed": 3
+          }
+        },
+        {
+          "name": "[multi-capture] 提子坐标内部断口枚举（32 个）",
+          "ok": true,
+          "detail": "32/32 个提子坐标断口续读一致",
+          "metrics": {
+            "class": "coord",
+            "breaks": 32,
+            "passed": 32
+          }
+        },
+        {
+          "name": "[multi-capture] 手闭合记号内部断口枚举（36 个）",
+          "ok": true,
+          "detail": "36/36 个手闭合记号断口续读一致",
+          "metrics": {
+            "class": "seal",
+            "breaks": 36,
+            "passed": 36
+          }
+        },
+        {
+          "name": "[multi-capture] 流闭合记号内部断口枚举（10 个）",
+          "ok": true,
+          "detail": "10/10 个流闭合记号断口续读一致",
+          "metrics": {
+            "class": "close",
+            "breaks": 10,
+            "passed": 10
+          }
+        },
+        {
+          "name": "[multi-capture] 半个坐标守卫（切在 A18 首字符后）盘面停在原地",
+          "ok": true,
+          "detail": "{\"label\":\"A18\",\"前缀完整H行\":0,\"半坐标时已提交手\":0,\"残片字符\":16,\"半刻盘面计数\":{\"black\":0,\"white\":0,\"empty\":361,\"total\":0},\"续读最终一致\":true,\"终盘一致\":true}",
+          "metrics": {
+            "label": "A18",
+            "cutAfterFirstChar": 1,
+            "completeHLinesInPrefix": 0,
+            "committedWhileHalf": 0,
+            "pendingChars": 16,
+            "boardCountsAtHalf": {
+              "black": 0,
+              "white": 0,
+              "empty": 361,
+              "total": 0
+            },
+            "boardFrozenAtHalf": true,
+            "finalCanonicalMatch": true,
+            "boardFinalMatch": true,
+            "pass": true
+          }
+        },
+        {
+          "name": "[multi-capture] 半个坐标守卫（切在 A19 首字符后）盘面停在原地",
+          "ok": true,
+          "detail": "{\"label\":\"A19\",\"前缀完整H行\":1,\"半坐标时已提交手\":1,\"残片字符\":16,\"半刻盘面计数\":null,\"续读最终一致\":true,\"终盘一致\":true}",
+          "metrics": {
+            "label": "A19",
+            "cutAfterFirstChar": 1,
+            "completeHLinesInPrefix": 1,
+            "committedWhileHalf": 1,
+            "pendingChars": 16,
+            "boardCountsAtHalf": null,
+            "boardFrozenAtHalf": true,
+            "finalCanonicalMatch": true,
+            "boardFinalMatch": true,
+            "pass": true
+          }
+        },
+        {
+          "name": "[no-capture] 全偏移断口两包续读（500 个断口）整读/碎读一致",
+          "ok": true,
+          "detail": "覆盖 500 个字符断口，全部得到相同落子号/被提棋串/确认次序",
+          "metrics": {
+            "offsets": 500,
+            "failures": 0
+          }
+        },
+        {
+          "name": "[no-capture] 逐字符碎包续读一致性",
+          "ok": true,
+          "detail": "501 个字符逐包喂入，规范化提交序列与整段完全相同"
+        },
+        {
+          "name": "[no-capture] 手号内部断口枚举（7 个）",
+          "ok": true,
+          "detail": "7/7 个手号断口续读一致",
+          "metrics": {
+            "class": "moveNo",
+            "breaks": 7,
+            "passed": 7
+          }
+        },
+        {
+          "name": "[no-capture] 提子坐标内部断口枚举（30 个）",
+          "ok": true,
+          "detail": "30/30 个提子坐标断口续读一致",
+          "metrics": {
+            "class": "coord",
+            "breaks": 30,
+            "passed": 30
+          }
+        },
+        {
+          "name": "[no-capture] 手闭合记号内部断口枚举（48 个）",
+          "ok": true,
+          "detail": "48/48 个手闭合记号断口续读一致",
+          "metrics": {
+            "class": "seal",
+            "breaks": 48,
+            "passed": 48
+          }
+        },
+        {
+          "name": "[no-capture] 流闭合记号内部断口枚举（10 个）",
+          "ok": true,
+          "detail": "10/10 个流闭合记号断口续读一致",
+          "metrics": {
+            "class": "close",
+            "breaks": 10,
+            "passed": 10
+          }
+        },
+        {
+          "name": "[no-capture] 半个坐标守卫（切在 Q16 首字符后）盘面停在原地",
+          "ok": true,
+          "detail": "{\"label\":\"Q16\",\"前缀完整H行\":0,\"半坐标时已提交手\":0,\"残片字符\":16,\"半刻盘面计数\":{\"black\":0,\"white\":0,\"empty\":361,\"total\":0},\"续读最终一致\":true,\"终盘一致\":true}",
+          "metrics": {
+            "label": "Q16",
+            "cutAfterFirstChar": 1,
+            "completeHLinesInPrefix": 0,
+            "committedWhileHalf": 0,
+            "pendingChars": 16,
+            "boardCountsAtHalf": {
+              "black": 0,
+              "white": 0,
+              "empty": 361,
+              "total": 0
+            },
+            "boardFrozenAtHalf": true,
+            "finalCanonicalMatch": true,
+            "boardFinalMatch": true,
+            "pass": true
+          }
+        },
+        {
+          "name": "[branch-twins] 全偏移断口两包续读（541 个断口）整读/碎读一致",
+          "ok": true,
+          "detail": "覆盖 541 个字符断口，全部得到相同落子号/被提棋串/确认次序",
+          "metrics": {
+            "offsets": 541,
+            "failures": 0
+          }
+        },
+        {
+          "name": "[branch-twins] 逐字符碎包续读一致性",
+          "ok": true,
+          "detail": "542 个字符逐包喂入，规范化提交序列与整段完全相同"
+        },
+        {
+          "name": "[branch-twins] 手号内部断口枚举（9 个）",
+          "ok": true,
+          "detail": "9/9 个手号断口续读一致",
+          "metrics": {
+            "class": "moveNo",
+            "breaks": 9,
+            "passed": 9
+          }
+        },
+        {
+          "name": "[branch-twins] 提子坐标内部断口枚举（33 个）",
+          "ok": true,
+          "detail": "33/33 个提子坐标断口续读一致",
+          "metrics": {
+            "class": "coord",
+            "breaks": 33,
+            "passed": 33
+          }
+        },
+        {
+          "name": "[branch-twins] 手闭合记号内部断口枚举（54 个）",
+          "ok": true,
+          "detail": "54/54 个手闭合记号断口续读一致",
+          "metrics": {
+            "class": "seal",
+            "breaks": 54,
+            "passed": 54
+          }
+        },
+        {
+          "name": "[branch-twins] 流闭合记号内部断口枚举（10 个）",
+          "ok": true,
+          "detail": "10/10 个流闭合记号断口续读一致",
+          "metrics": {
+            "class": "close",
+            "breaks": 10,
+            "passed": 10
+          }
+        },
+        {
+          "name": "[branch-twins] 半个坐标守卫（切在 A18 首字符后）盘面停在原地",
+          "ok": true,
+          "detail": "{\"label\":\"A18\",\"前缀完整H行\":0,\"半坐标时已提交手\":0,\"残片字符\":16,\"半刻盘面计数\":null,\"续读最终一致\":true,\"终盘一致\":true}",
+          "metrics": {
+            "label": "A18",
+            "cutAfterFirstChar": 1,
+            "completeHLinesInPrefix": 0,
+            "committedWhileHalf": 0,
+            "pendingChars": 16,
+            "boardCountsAtHalf": null,
+            "boardFrozenAtHalf": true,
+            "finalCanonicalMatch": true,
+            "boardFinalMatch": true,
+            "pass": true
+          }
+        },
+        {
+          "name": "[branch-twins] 半个坐标守卫（切在 A19 首字符后）盘面停在原地",
+          "ok": true,
+          "detail": "{\"label\":\"A19\",\"前缀完整H行\":1,\"半坐标时已提交手\":1,\"残片字符\":16,\"半刻盘面计数\":null,\"续读最终一致\":true,\"终盘一致\":true}",
+          "metrics": {
+            "label": "A19",
+            "cutAfterFirstChar": 1,
+            "completeHLinesInPrefix": 1,
+            "committedWhileHalf": 1,
+            "pendingChars": 16,
+            "boardCountsAtHalf": null,
+            "boardFrozenAtHalf": true,
+            "finalCanonicalMatch": true,
+            "boardFinalMatch": true,
+            "pass": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "layouts",
+      "title": "二、40 处实体摆盘记录逐一核对",
+      "checks": [
+        {
+          "name": "L01 角部单提前一瞬（同单提样例）",
+          "ok": true,
+          "detail": "19路 4 子，黑3/白1 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L01",
+            "stones": 4,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L02 顶边三连串最后一气",
+          "ok": true,
+          "detail": "19路 7 子，黑4/白3 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L02",
+            "stones": 7,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L03 一点双提：角单串与边三串共享最后一气",
+          "ok": true,
+          "detail": "19路 10 子，黑5/白5 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L03",
+            "stones": 10,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L04 双旁支同形分叉摆盘（两个各剩一气的棋串）",
+          "ok": true,
+          "detail": "19路 10 子，黑5/白5 逐格一致；双引擎全提子着法交叉核对通过；2 个指定探针符合",
+          "metrics": {
+            "id": "L04",
+            "stones": 10,
+            "probes": 2
+          }
+        },
+        {
+          "name": "L05 左下角竖二串收气",
+          "ok": true,
+          "detail": "19路 4 子，黑2/白2 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L05",
+            "stones": 4,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L06 中央 2×2 白块收最后一气",
+          "ok": true,
+          "detail": "19路 11 子，黑7/白4 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L06",
+            "stones": 11,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L07 右边二连白串",
+          "ok": true,
+          "detail": "19路 5 子，黑3/白2 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L07",
+            "stones": 5,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L08 9 路角部单提",
+          "ok": true,
+          "detail": "9路 3 子，黑2/白1 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L08",
+            "stones": 3,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L09 13 路边三串",
+          "ok": true,
+          "detail": "13路 7 子，黑4/白3 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L09",
+            "stones": 7,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L10 中心单子三气收紧",
+          "ok": true,
+          "detail": "19路 4 子，黑3/白1 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L10",
+            "stones": 4,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L11 左上 L 形三串",
+          "ok": true,
+          "detail": "19路 7 子，黑4/白3 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L11",
+            "stones": 7,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L12 双独立单提同盘（两个角各一个待提子）",
+          "ok": true,
+          "detail": "19路 4 子，黑2/白2 逐格一致；双引擎全提子着法交叉核对通过；2 个指定探针符合",
+          "metrics": {
+            "id": "L12",
+            "stones": 4,
+            "probes": 2
+          }
+        },
+        {
+          "name": "L13 13 路中央四串",
+          "ok": true,
+          "detail": "13路 11 子，黑7/白4 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L13",
+            "stones": 11,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L14 底边四连串",
+          "ok": true,
+          "detail": "19路 9 子，黑5/白4 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L14",
+            "stones": 9,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L15 9 路双提（共享气的两串）",
+          "ok": true,
+          "detail": "9路 9 子，黑5/白4 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L15",
+            "stones": 9,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L16 右边角上提二连",
+          "ok": true,
+          "detail": "19路 4 子，黑2/白2 逐格一致；双引擎全提子着法交叉核对通过；1 个指定探针符合",
+          "metrics": {
+            "id": "L16",
+            "stones": 4,
+            "probes": 1
+          }
+        },
+        {
+          "name": "L17 随机实体摆盘 1/24（19 路，113 子）",
+          "ok": true,
+          "detail": "19路 113 子，黑57/白56 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L17",
+            "stones": 113,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L18 随机实体摆盘 2/24（9 路，11 子）",
+          "ok": true,
+          "detail": "9路 11 子，黑4/白7 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L18",
+            "stones": 11,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L19 随机实体摆盘 3/24（13 路，51 子）",
+          "ok": true,
+          "detail": "13路 51 子，黑31/白20 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L19",
+            "stones": 51,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L20 随机实体摆盘 4/24（19 路，76 子）",
+          "ok": true,
+          "detail": "19路 76 子，黑32/白44 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L20",
+            "stones": 76,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L21 随机实体摆盘 5/24（13 路，34 子）",
+          "ok": true,
+          "detail": "13路 34 子，黑15/白19 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L21",
+            "stones": 34,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L22 随机实体摆盘 6/24（9 路，18 子）",
+          "ok": true,
+          "detail": "9路 18 子，黑10/白8 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L22",
+            "stones": 18,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L23 随机实体摆盘 7/24（19 路，77 子）",
+          "ok": true,
+          "detail": "19路 77 子，黑38/白39 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L23",
+            "stones": 77,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L24 随机实体摆盘 8/24（9 路，19 子）",
+          "ok": true,
+          "detail": "9路 19 子，黑9/白10 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L24",
+            "stones": 19,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L25 随机实体摆盘 9/24（13 路，29 子）",
+          "ok": true,
+          "detail": "13路 29 子，黑17/白12 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L25",
+            "stones": 29,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L26 随机实体摆盘 10/24（19 路，60 子）",
+          "ok": true,
+          "detail": "19路 60 子，黑16/白44 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L26",
+            "stones": 60,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L27 随机实体摆盘 11/24（13 路，26 子）",
+          "ok": true,
+          "detail": "13路 26 子，黑12/白14 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L27",
+            "stones": 26,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L28 随机实体摆盘 12/24（9 路，13 子）",
+          "ok": true,
+          "detail": "9路 13 子，黑7/白6 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L28",
+            "stones": 13,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L29 随机实体摆盘 13/24（19 路，80 子）",
+          "ok": true,
+          "detail": "19路 80 子，黑35/白45 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L29",
+            "stones": 80,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L30 随机实体摆盘 14/24（9 路，13 子）",
+          "ok": true,
+          "detail": "9路 13 子，黑5/白8 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L30",
+            "stones": 13,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L31 随机实体摆盘 15/24（13 路，26 子）",
+          "ok": true,
+          "detail": "13路 26 子，黑12/白14 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L31",
+            "stones": 26,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L32 随机实体摆盘 16/24（19 路，64 子）",
+          "ok": true,
+          "detail": "19路 64 子，黑28/白36 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L32",
+            "stones": 64,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L33 随机实体摆盘 17/24（13 路，55 子）",
+          "ok": true,
+          "detail": "13路 55 子，黑30/白25 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L33",
+            "stones": 55,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L34 随机实体摆盘 18/24（9 路，19 子）",
+          "ok": true,
+          "detail": "9路 19 子，黑11/白8 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L34",
+            "stones": 19,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L35 随机实体摆盘 19/24（19 路，82 子）",
+          "ok": true,
+          "detail": "19路 82 子，黑36/白46 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L35",
+            "stones": 82,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L36 随机实体摆盘 20/24（9 路，12 子）",
+          "ok": true,
+          "detail": "9路 12 子，黑8/白4 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L36",
+            "stones": 12,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L37 随机实体摆盘 21/24（13 路，54 子）",
+          "ok": true,
+          "detail": "13路 54 子，黑33/白21 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L37",
+            "stones": 54,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L38 随机实体摆盘 22/24（19 路，72 子）",
+          "ok": true,
+          "detail": "19路 72 子，黑40/白32 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L38",
+            "stones": 72,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L39 随机实体摆盘 23/24（13 路，50 子）",
+          "ok": true,
+          "detail": "13路 50 子，黑25/白25 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L39",
+            "stones": 50,
+            "probes": 0
+          }
+        },
+        {
+          "name": "L40 随机实体摆盘 24/24（9 路，35 子）",
+          "ok": true,
+          "detail": "9路 35 子，黑19/白16 逐格一致；双引擎全提子着法交叉核对通过",
+          "metrics": {
+            "id": "L40",
+            "stones": 35,
+            "probes": 0
+          }
+        }
+      ],
+      "metrics": {
+        "layouts": 40,
+        "probes": 18,
+        "crossCaptureMoves": 17034
+      }
+    },
+    {
+      "id": "referee",
+      "title": "三、裁判逐手记载核查与连续跳转（含双旁支祖先）",
+      "checks": [
+        {
+          "name": "[single-capture] 谱树逐手台账与裁判记载完全一致（10 手）",
+          "ok": true,
+          "detail": "落子号、入盘坐标、被提棋串（含次序）、落子前后黑白子数全部吻合"
+        },
+        {
+          "name": "[single-capture] 9 个相邻跳转的入盘/移去差分全部符合裁判逐手记载",
+          "ok": true,
+          "detail": "父盘面→子盘面的净变化恰好等于该手入盘 1 子（Pass 为 0）与被移去坐标集合",
+          "metrics": {
+            "adjacentSteps": 9
+          }
+        },
+        {
+          "name": "[single-capture] 连续跳转 12 段的逐手事件序列与裁判切片一致",
+          "ok": true,
+          "detail": "任意跨多手前进跳转，途经每一手的入盘/移去/计数次序均可按祖先链精确复原",
+          "metrics": {
+            "jumps": 12
+          }
+        },
+        {
+          "name": "[single-capture] 160 次随机来回切换落点的前后棋子数/提子全部可直接查出",
+          "ok": true,
+          "detail": "每次切换都返回该手落子前/后黑白子数与移去坐标",
+          "metrics": {
+            "landings": 160
+          }
+        },
+        {
+          "name": "[multi-capture] 谱树逐手台账与裁判记载完全一致（12 手）",
+          "ok": true,
+          "detail": "落子号、入盘坐标、被提棋串（含次序）、落子前后黑白子数全部吻合"
+        },
+        {
+          "name": "[multi-capture] 11 个相邻跳转的入盘/移去差分全部符合裁判逐手记载",
+          "ok": true,
+          "detail": "父盘面→子盘面的净变化恰好等于该手入盘 1 子（Pass 为 0）与被移去坐标集合",
+          "metrics": {
+            "adjacentSteps": 11
+          }
+        },
+        {
+          "name": "[multi-capture] 连续跳转 11 段的逐手事件序列与裁判切片一致",
+          "ok": true,
+          "detail": "任意跨多手前进跳转，途经每一手的入盘/移去/计数次序均可按祖先链精确复原",
+          "metrics": {
+            "jumps": 11
+          }
+        },
+        {
+          "name": "[multi-capture] 160 次随机来回切换落点的前后棋子数/提子全部可直接查出",
+          "ok": true,
+          "detail": "每次切换都返回该手落子前/后黑白子数与移去坐标",
+          "metrics": {
+            "landings": 160
+          }
+        },
+        {
+          "name": "[no-capture] 谱树逐手台账与裁判记载完全一致（16 手）",
+          "ok": true,
+          "detail": "落子号、入盘坐标、被提棋串（含次序）、落子前后黑白子数全部吻合"
+        },
+        {
+          "name": "[no-capture] 15 个相邻跳转的入盘/移去差分全部符合裁判逐手记载",
+          "ok": true,
+          "detail": "父盘面→子盘面的净变化恰好等于该手入盘 1 子（Pass 为 0）与被移去坐标集合",
+          "metrics": {
+            "adjacentSteps": 15
+          }
+        },
+        {
+          "name": "[no-capture] 连续跳转 11 段的逐手事件序列与裁判切片一致",
+          "ok": true,
+          "detail": "任意跨多手前进跳转，途经每一手的入盘/移去/计数次序均可按祖先链精确复原",
+          "metrics": {
+            "jumps": 11
+          }
+        },
+        {
+          "name": "[no-capture] 160 次随机来回切换落点的前后棋子数/提子全部可直接查出",
+          "ok": true,
+          "detail": "每次切换都返回该手落子前/后黑白子数与移去坐标",
+          "metrics": {
+            "landings": 160
+          }
+        },
+        {
+          "name": "[branch-twins] 谱树逐手台账与裁判记载完全一致（18 手）",
+          "ok": true,
+          "detail": "落子号、入盘坐标、被提棋串（含次序）、落子前后黑白子数全部吻合"
+        },
+        {
+          "name": "[branch-twins] 35 个相邻跳转的入盘/移去差分全部符合裁判逐手记载",
+          "ok": true,
+          "detail": "父盘面→子盘面的净变化恰好等于该手入盘 1 子（Pass 为 0）与被移去坐标集合",
+          "metrics": {
+            "adjacentSteps": 35
+          }
+        },
+        {
+          "name": "[branch-twins] 连续跳转 28 段的逐手事件序列与裁判切片一致",
+          "ok": true,
+          "detail": "任意跨多手前进跳转，途经每一手的入盘/移去/计数次序均可按祖先链精确复原",
+          "metrics": {
+            "jumps": 28
+          }
+        },
+        {
+          "name": "[branch-twins] 160 次随机来回切换落点的前后棋子数/提子全部可直接查出",
+          "ok": true,
+          "detail": "每次切换都返回该手落子前/后黑白子数与移去坐标",
+          "metrics": {
+            "landings": 160
+          }
+        },
+        {
+          "name": "[branch-twins] 同形分叉：两条旁支下手所提棋串不同且状态依具体祖先",
+          "ok": true,
+          "detail": "{\"分叉手\":\"seq=10 no=10\",\"共享棋形快照一致\":true,\"A支下手提串\":[[\"A19\"]],\"B支下手提串\":[[\"D1\",\"E1\",\"F1\"]],\"B支盘面仍保留A19\":true,\"线性乱序倒到B首手得到\":{\"black\":8,\"white\":3,\"total\":11},\"裁判记载B首手后\":{\"black\":6,\"white\":2,\"total\":8},\"忽略祖先在B首手即分歧\":true,\"线性续倒在旁支同点冲突\":\"seq=16 occupied\",\"冲突符合预期\":true}",
+          "metrics": {
+            "forkSeq": 10,
+            "aCap": [
+              [
+                "A19"
+              ]
+            ],
+            "bCap": [
+              [
+                "D1",
+                "E1",
+                "F1"
+              ]
+            ],
+            "naiveAtB": {
+              "black": 8,
+              "white": 3,
+              "total": 11
+            },
+            "correctB": {
+              "black": 6,
+              "white": 2,
+              "total": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "四、规则边界与双引擎交叉",
+      "checks": [
+        {
+          "name": "规则边界 · 自杀手被拒且盘面原样回滚（双引擎一致）",
+          "ok": true,
+          "detail": "主引擎 reason=suicide；独立引擎 reason=suicide；回滚=true"
+        },
+        {
+          "name": "规则边界 · 单劫立即回提被禁，劫材交换后可提回（双引擎一致）",
+          "ok": true,
+          "detail": "{\"立即回提\":\"ko\",\"禁手时盘面不变\":true,\"劫材白\":true,\"黑应\":true,\"交换后回提\":[\"C8\"],\"独立引擎\":[\"C8\"]}"
+        },
+        {
+          "name": "规则边界 · 占用点与越界落子拒绝",
+          "ok": true,
+          "detail": "occupied=occupied, oob=out-of-bounds"
+        },
+        {
+          "name": "规则边界 · 提子手撤销后被提白子与计数精确还原",
+          "ok": true,
+          "detail": "提子后 W=1；撤销第5手后 B19=true W=1"
+        }
+      ]
+    }
+  ]
+}

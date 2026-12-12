@@ -1,0 +1,21 @@
+{
+  "file": "stress-1500000.gqr",
+  "moves": 1500000,
+  "generatedMs": 28697.065305,
+  "sizeMB": 63.79812145233154,
+  "stats": {
+    "moves": 1500000,
+    "placed": 1467464,
+    "passes": 32536,
+    "captures": 1467130,
+    "captureHands": 186062,
+    "candidatePlays": 13320185,
+    "finalCounts": {
+      "black": 257,
+      "white": 77,
+      "empty": 27,
+      "total": 334
+    },
+    "crc": "7b33b2f5"
+  }
+}

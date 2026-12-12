@@ -1,0 +1,1517 @@
+{
+  "generatedBy": "scripts/build-fixtures.mjs",
+  "games": {
+    "single-capture": {
+      "id": "single-capture",
+      "file": "single-capture.gqr",
+      "kind": "single",
+      "title": "样例一 · 角部单提（提 1 子）",
+      "size": 19,
+      "forkNo": 10,
+      "entries": [
+        {
+          "seq": 1,
+          "branch": "main",
+          "parentSeq": 0,
+          "no": 1,
+          "color": "B",
+          "coord": "A19",
+          "placed": [
+            0
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 0,
+            "white": 0,
+            "total": 0
+          },
+          "after": {
+            "black": 1,
+            "white": 0,
+            "total": 1
+          }
+        },
+        {
+          "seq": 2,
+          "branch": "main",
+          "parentSeq": 1,
+          "no": 2,
+          "color": "W",
+          "coord": "B19",
+          "placed": [
+            1
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 1,
+            "white": 0,
+            "total": 1
+          },
+          "after": {
+            "black": 1,
+            "white": 1,
+            "total": 2
+          }
+        },
+        {
+          "seq": 3,
+          "branch": "main",
+          "parentSeq": 2,
+          "no": 3,
+          "color": "B",
+          "coord": "C19",
+          "placed": [
+            2
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 1,
+            "white": 1,
+            "total": 2
+          },
+          "after": {
+            "black": 2,
+            "white": 1,
+            "total": 3
+          }
+        },
+        {
+          "seq": 4,
+          "branch": "main",
+          "parentSeq": 3,
+          "no": 4,
+          "color": "W",
+          "coord": "Q16",
+          "placed": [
+            72
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 2,
+            "white": 1,
+            "total": 3
+          },
+          "after": {
+            "black": 2,
+            "white": 2,
+            "total": 4
+          }
+        },
+        {
+          "seq": 5,
+          "branch": "main",
+          "parentSeq": 4,
+          "no": 5,
+          "color": "B",
+          "coord": "B18",
+          "placed": [
+            20
+          ],
+          "removed": [
+            1
+          ],
+          "removedLabels": [
+            "B19"
+          ],
+          "groups": [
+            [
+              1
+            ]
+          ],
+          "groupLabels": [
+            [
+              "B19"
+            ]
+          ],
+          "before": {
+            "black": 2,
+            "white": 2,
+            "total": 4
+          },
+          "after": {
+            "black": 3,
+            "white": 1,
+            "total": 4
+          }
+        },
+        {
+          "seq": 6,
+          "branch": "main",
+          "parentSeq": 5,
+          "no": 6,
+          "color": "W",
+          "coord": "D4",
+          "placed": [
+            288
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 3,
+            "white": 1,
+            "total": 4
+          },
+          "after": {
+            "black": 3,
+            "white": 2,
+            "total": 5
+          }
+        },
+        {
+          "seq": 7,
+          "branch": "main",
+          "parentSeq": 6,
+          "no": 7,
+          "color": "B",
+          "coord": "Q17",
+          "placed": [
+            53
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 3,
+            "white": 2,
+            "total": 5
+          },
+          "after": {
+            "black": 4,
+            "white": 2,
+            "total": 6
+          }
+        },
+        {
+          "seq": 8,
+          "branch": "main",
+          "parentSeq": 7,
+          "no": 8,
+          "color": "W",
+          "coord": "D5",
+          "placed": [
+            269
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 4,
+            "white": 2,
+            "total": 6
+          },
+          "after": {
+            "black": 4,
+            "white": 3,
+            "total": 7
+          }
+        },
+        {
+          "seq": 9,
+          "branch": "main",
+          "parentSeq": 8,
+          "no": 9,
+          "color": "B",
+          "coord": "R16",
+          "placed": [
+            73
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 4,
+            "white": 3,
+            "total": 7
+          },
+          "after": {
+            "black": 5,
+            "white": 3,
+            "total": 8
+          }
+        },
+        {
+          "seq": 10,
+          "branch": "main",
+          "parentSeq": 9,
+          "no": 10,
+          "color": "W",
+          "coord": "E4",
+          "placed": [
+            289
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 5,
+            "white": 3,
+            "total": 8
+          },
+          "after": {
+            "black": 5,
+            "white": 4,
+            "total": 9
+          }
+        }
+      ]
+    },
+    "multi-capture": {
+      "id": "multi-capture",
+      "file": "multi-capture.gqr",
+      "kind": "multi",
+      "title": "样例二 · 一手双串多提（共提 4 子）",
+      "size": 19,
+      "forkNo": 12,
+      "entries": [
+        {
+          "seq": 1,
+          "branch": "main",
+          "parentSeq": 0,
+          "no": 1,
+          "color": "B",
+          "coord": "A18",
+          "placed": [
+            19
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 0,
+            "white": 0,
+            "total": 0
+          },
+          "after": {
+            "black": 1,
+            "white": 0,
+            "total": 1
+          }
+        },
+        {
+          "seq": 2,
+          "branch": "main",
+          "parentSeq": 1,
+          "no": 2,
+          "color": "W",
+          "coord": "A19",
+          "placed": [
+            0
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 1,
+            "white": 0,
+            "total": 1
+          },
+          "after": {
+            "black": 1,
+            "white": 1,
+            "total": 2
+          }
+        },
+        {
+          "seq": 3,
+          "branch": "main",
+          "parentSeq": 2,
+          "no": 3,
+          "color": "B",
+          "coord": "E19",
+          "placed": [
+            4
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 1,
+            "white": 1,
+            "total": 2
+          },
+          "after": {
+            "black": 2,
+            "white": 1,
+            "total": 3
+          }
+        },
+        {
+          "seq": 4,
+          "branch": "main",
+          "parentSeq": 3,
+          "no": 4,
+          "color": "W",
+          "coord": "C19",
+          "placed": [
+            2
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 2,
+            "white": 1,
+            "total": 3
+          },
+          "after": {
+            "black": 2,
+            "white": 2,
+            "total": 4
+          }
+        },
+        {
+          "seq": 5,
+          "branch": "main",
+          "parentSeq": 4,
+          "no": 5,
+          "color": "B",
+          "coord": "C17",
+          "placed": [
+            40
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 2,
+            "white": 2,
+            "total": 4
+          },
+          "after": {
+            "black": 3,
+            "white": 2,
+            "total": 5
+          }
+        },
+        {
+          "seq": 6,
+          "branch": "main",
+          "parentSeq": 5,
+          "no": 6,
+          "color": "W",
+          "coord": "D19",
+          "placed": [
+            3
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 3,
+            "white": 2,
+            "total": 5
+          },
+          "after": {
+            "black": 3,
+            "white": 3,
+            "total": 6
+          }
+        },
+        {
+          "seq": 7,
+          "branch": "main",
+          "parentSeq": 6,
+          "no": 7,
+          "color": "B",
+          "coord": "D18",
+          "placed": [
+            22
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 3,
+            "white": 3,
+            "total": 6
+          },
+          "after": {
+            "black": 4,
+            "white": 3,
+            "total": 7
+          }
+        },
+        {
+          "seq": 8,
+          "branch": "main",
+          "parentSeq": 7,
+          "no": 8,
+          "color": "W",
+          "coord": "C18",
+          "placed": [
+            21
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 4,
+            "white": 3,
+            "total": 7
+          },
+          "after": {
+            "black": 4,
+            "white": 4,
+            "total": 8
+          }
+        },
+        {
+          "seq": 9,
+          "branch": "main",
+          "parentSeq": 8,
+          "no": 9,
+          "color": "B",
+          "coord": "B18",
+          "placed": [
+            20
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 4,
+            "white": 4,
+            "total": 8
+          },
+          "after": {
+            "black": 5,
+            "white": 4,
+            "total": 9
+          }
+        },
+        {
+          "seq": 10,
+          "branch": "main",
+          "parentSeq": 9,
+          "no": 10,
+          "color": "W",
+          "coord": "Q16",
+          "placed": [
+            72
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 5,
+            "white": 4,
+            "total": 9
+          },
+          "after": {
+            "black": 5,
+            "white": 5,
+            "total": 10
+          }
+        },
+        {
+          "seq": 11,
+          "branch": "main",
+          "parentSeq": 10,
+          "no": 11,
+          "color": "B",
+          "coord": "B19",
+          "placed": [
+            1
+          ],
+          "removed": [
+            0,
+            2,
+            3,
+            21
+          ],
+          "removedLabels": [
+            "A19",
+            "C19",
+            "D19",
+            "C18"
+          ],
+          "groups": [
+            [
+              0
+            ],
+            [
+              2,
+              3,
+              21
+            ]
+          ],
+          "groupLabels": [
+            [
+              "A19"
+            ],
+            [
+              "C19",
+              "D19",
+              "C18"
+            ]
+          ],
+          "before": {
+            "black": 5,
+            "white": 5,
+            "total": 10
+          },
+          "after": {
+            "black": 6,
+            "white": 1,
+            "total": 7
+          }
+        },
+        {
+          "seq": 12,
+          "branch": "main",
+          "parentSeq": 11,
+          "no": 12,
+          "color": "W",
+          "coord": "Q17",
+          "placed": [
+            53
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 6,
+            "white": 1,
+            "total": 7
+          },
+          "after": {
+            "black": 6,
+            "white": 2,
+            "total": 8
+          }
+        }
+      ]
+    },
+    "no-capture": {
+      "id": "no-capture",
+      "file": "no-capture.gqr",
+      "kind": "none",
+      "title": "样例三 · 普通对局（全程不提子）",
+      "size": 19,
+      "forkNo": 16,
+      "entries": [
+        {
+          "seq": 1,
+          "branch": "main",
+          "parentSeq": 0,
+          "no": 1,
+          "color": "B",
+          "coord": "Q16",
+          "placed": [
+            72
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 0,
+            "white": 0,
+            "total": 0
+          },
+          "after": {
+            "black": 1,
+            "white": 0,
+            "total": 1
+          }
+        },
+        {
+          "seq": 2,
+          "branch": "main",
+          "parentSeq": 1,
+          "no": 2,
+          "color": "W",
+          "coord": "D4",
+          "placed": [
+            288
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 1,
+            "white": 0,
+            "total": 1
+          },
+          "after": {
+            "black": 1,
+            "white": 1,
+            "total": 2
+          }
+        },
+        {
+          "seq": 3,
+          "branch": "main",
+          "parentSeq": 2,
+          "no": 3,
+          "color": "B",
+          "coord": "D16",
+          "placed": [
+            60
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 1,
+            "white": 1,
+            "total": 2
+          },
+          "after": {
+            "black": 2,
+            "white": 1,
+            "total": 3
+          }
+        },
+        {
+          "seq": 4,
+          "branch": "main",
+          "parentSeq": 3,
+          "no": 4,
+          "color": "W",
+          "coord": "Q4",
+          "placed": [
+            300
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 2,
+            "white": 1,
+            "total": 3
+          },
+          "after": {
+            "black": 2,
+            "white": 2,
+            "total": 4
+          }
+        },
+        {
+          "seq": 5,
+          "branch": "main",
+          "parentSeq": 4,
+          "no": 5,
+          "color": "B",
+          "coord": "Q17",
+          "placed": [
+            53
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 2,
+            "white": 2,
+            "total": 4
+          },
+          "after": {
+            "black": 3,
+            "white": 2,
+            "total": 5
+          }
+        },
+        {
+          "seq": 6,
+          "branch": "main",
+          "parentSeq": 5,
+          "no": 6,
+          "color": "W",
+          "coord": "R17",
+          "placed": [
+            54
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 3,
+            "white": 2,
+            "total": 5
+          },
+          "after": {
+            "black": 3,
+            "white": 3,
+            "total": 6
+          }
+        },
+        {
+          "seq": 7,
+          "branch": "main",
+          "parentSeq": 6,
+          "no": 7,
+          "color": "B",
+          "coord": "R16",
+          "placed": [
+            73
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 3,
+            "white": 3,
+            "total": 6
+          },
+          "after": {
+            "black": 4,
+            "white": 3,
+            "total": 7
+          }
+        },
+        {
+          "seq": 8,
+          "branch": "main",
+          "parentSeq": 7,
+          "no": 8,
+          "color": "W",
+          "coord": "S17",
+          "placed": [
+            55
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 4,
+            "white": 3,
+            "total": 7
+          },
+          "after": {
+            "black": 4,
+            "white": 4,
+            "total": 8
+          }
+        },
+        {
+          "seq": 9,
+          "branch": "main",
+          "parentSeq": 8,
+          "no": 9,
+          "color": "B",
+          "coord": "Q15",
+          "placed": [
+            91
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 4,
+            "white": 4,
+            "total": 8
+          },
+          "after": {
+            "black": 5,
+            "white": 4,
+            "total": 9
+          }
+        },
+        {
+          "seq": 10,
+          "branch": "main",
+          "parentSeq": 9,
+          "no": 10,
+          "color": "W",
+          "coord": "R15",
+          "placed": [
+            92
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 5,
+            "white": 4,
+            "total": 9
+          },
+          "after": {
+            "black": 5,
+            "white": 5,
+            "total": 10
+          }
+        },
+        {
+          "seq": 11,
+          "branch": "main",
+          "parentSeq": 10,
+          "no": 11,
+          "color": "B",
+          "coord": "P16",
+          "placed": [
+            71
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 5,
+            "white": 5,
+            "total": 10
+          },
+          "after": {
+            "black": 6,
+            "white": 5,
+            "total": 11
+          }
+        },
+        {
+          "seq": 12,
+          "branch": "main",
+          "parentSeq": 11,
+          "no": 12,
+          "color": "W",
+          "coord": "S16",
+          "placed": [
+            74
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 6,
+            "white": 5,
+            "total": 11
+          },
+          "after": {
+            "black": 6,
+            "white": 6,
+            "total": 12
+          }
+        },
+        {
+          "seq": 13,
+          "branch": "main",
+          "parentSeq": 12,
+          "no": 13,
+          "color": "B",
+          "coord": "P17",
+          "placed": [
+            52
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 6,
+            "white": 6,
+            "total": 12
+          },
+          "after": {
+            "black": 7,
+            "white": 6,
+            "total": 13
+          }
+        },
+        {
+          "seq": 14,
+          "branch": "main",
+          "parentSeq": 13,
+          "no": 14,
+          "color": "W",
+          "coord": "R18",
+          "placed": [
+            35
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 7,
+            "white": 6,
+            "total": 13
+          },
+          "after": {
+            "black": 7,
+            "white": 7,
+            "total": 14
+          }
+        },
+        {
+          "seq": 15,
+          "branch": "main",
+          "parentSeq": 14,
+          "no": 15,
+          "color": "B",
+          "coord": "Q18",
+          "placed": [
+            34
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 7,
+            "white": 7,
+            "total": 14
+          },
+          "after": {
+            "black": 8,
+            "white": 7,
+            "total": 15
+          }
+        },
+        {
+          "seq": 16,
+          "branch": "main",
+          "parentSeq": 15,
+          "no": 16,
+          "color": "W",
+          "coord": "T17",
+          "placed": [
+            56
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 8,
+            "white": 7,
+            "total": 15
+          },
+          "after": {
+            "black": 8,
+            "white": 8,
+            "total": 16
+          }
+        }
+      ]
+    },
+    "branch-twins": {
+      "id": "branch-twins",
+      "file": "branch-twins.gqr",
+      "kind": "branch",
+      "title": "样例四 · 同形双旁支，下手所提棋串不同",
+      "size": 19,
+      "forkNo": 10,
+      "entries": [
+        {
+          "seq": 1,
+          "branch": "main",
+          "parentSeq": 0,
+          "no": 1,
+          "color": "B",
+          "coord": "A18",
+          "placed": [
+            19
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 0,
+            "white": 0,
+            "total": 0
+          },
+          "after": {
+            "black": 1,
+            "white": 0,
+            "total": 1
+          }
+        },
+        {
+          "seq": 2,
+          "branch": "main",
+          "parentSeq": 1,
+          "no": 2,
+          "color": "W",
+          "coord": "A19",
+          "placed": [
+            0
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 1,
+            "white": 0,
+            "total": 1
+          },
+          "after": {
+            "black": 1,
+            "white": 1,
+            "total": 2
+          }
+        },
+        {
+          "seq": 3,
+          "branch": "main",
+          "parentSeq": 2,
+          "no": 3,
+          "color": "B",
+          "coord": "C1",
+          "placed": [
+            344
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 1,
+            "white": 1,
+            "total": 2
+          },
+          "after": {
+            "black": 2,
+            "white": 1,
+            "total": 3
+          }
+        },
+        {
+          "seq": 4,
+          "branch": "main",
+          "parentSeq": 3,
+          "no": 4,
+          "color": "W",
+          "coord": "D1",
+          "placed": [
+            345
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 2,
+            "white": 1,
+            "total": 3
+          },
+          "after": {
+            "black": 2,
+            "white": 2,
+            "total": 4
+          }
+        },
+        {
+          "seq": 5,
+          "branch": "main",
+          "parentSeq": 4,
+          "no": 5,
+          "color": "B",
+          "coord": "G1",
+          "placed": [
+            348
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 2,
+            "white": 2,
+            "total": 4
+          },
+          "after": {
+            "black": 3,
+            "white": 2,
+            "total": 5
+          }
+        },
+        {
+          "seq": 6,
+          "branch": "main",
+          "parentSeq": 5,
+          "no": 6,
+          "color": "W",
+          "coord": "F1",
+          "placed": [
+            347
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 3,
+            "white": 2,
+            "total": 5
+          },
+          "after": {
+            "black": 3,
+            "white": 3,
+            "total": 6
+          }
+        },
+        {
+          "seq": 7,
+          "branch": "main",
+          "parentSeq": 6,
+          "no": 7,
+          "color": "B",
+          "coord": "D2",
+          "placed": [
+            326
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 3,
+            "white": 3,
+            "total": 6
+          },
+          "after": {
+            "black": 4,
+            "white": 3,
+            "total": 7
+          }
+        },
+        {
+          "seq": 8,
+          "branch": "main",
+          "parentSeq": 7,
+          "no": 8,
+          "color": "W",
+          "coord": "E1",
+          "placed": [
+            346
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 4,
+            "white": 3,
+            "total": 7
+          },
+          "after": {
+            "black": 4,
+            "white": 4,
+            "total": 8
+          }
+        },
+        {
+          "seq": 9,
+          "branch": "main",
+          "parentSeq": 8,
+          "no": 9,
+          "color": "B",
+          "coord": "F2",
+          "placed": [
+            328
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 4,
+            "white": 4,
+            "total": 8
+          },
+          "after": {
+            "black": 5,
+            "white": 4,
+            "total": 9
+          }
+        },
+        {
+          "seq": 10,
+          "branch": "main",
+          "parentSeq": 9,
+          "no": 10,
+          "color": "W",
+          "coord": "Q16",
+          "placed": [
+            72
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 5,
+            "white": 4,
+            "total": 9
+          },
+          "after": {
+            "black": 5,
+            "white": 5,
+            "total": 10
+          }
+        },
+        {
+          "seq": 11,
+          "branch": "A",
+          "parentSeq": 10,
+          "no": 11,
+          "color": "B",
+          "coord": "B19",
+          "placed": [
+            1
+          ],
+          "removed": [
+            0
+          ],
+          "removedLabels": [
+            "A19"
+          ],
+          "groups": [
+            [
+              0
+            ]
+          ],
+          "groupLabels": [
+            [
+              "A19"
+            ]
+          ],
+          "before": {
+            "black": 5,
+            "white": 5,
+            "total": 10
+          },
+          "after": {
+            "black": 6,
+            "white": 4,
+            "total": 10
+          }
+        },
+        {
+          "seq": 12,
+          "branch": "A",
+          "parentSeq": 11,
+          "no": 12,
+          "color": "W",
+          "coord": "Q17",
+          "placed": [
+            53
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 6,
+            "white": 4,
+            "total": 10
+          },
+          "after": {
+            "black": 6,
+            "white": 5,
+            "total": 11
+          }
+        },
+        {
+          "seq": 13,
+          "branch": "A",
+          "parentSeq": 12,
+          "no": 13,
+          "color": "B",
+          "coord": "R16",
+          "placed": [
+            73
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 6,
+            "white": 5,
+            "total": 11
+          },
+          "after": {
+            "black": 7,
+            "white": 5,
+            "total": 12
+          }
+        },
+        {
+          "seq": 14,
+          "branch": "A",
+          "parentSeq": 13,
+          "no": 14,
+          "color": "W",
+          "coord": "P15",
+          "placed": [
+            90
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 7,
+            "white": 5,
+            "total": 12
+          },
+          "after": {
+            "black": 7,
+            "white": 6,
+            "total": 13
+          }
+        },
+        {
+          "seq": 15,
+          "branch": "B",
+          "parentSeq": 10,
+          "no": 11,
+          "color": "B",
+          "coord": "E2",
+          "placed": [
+            327
+          ],
+          "removed": [
+            345,
+            346,
+            347
+          ],
+          "removedLabels": [
+            "D1",
+            "E1",
+            "F1"
+          ],
+          "groups": [
+            [
+              345,
+              346,
+              347
+            ]
+          ],
+          "groupLabels": [
+            [
+              "D1",
+              "E1",
+              "F1"
+            ]
+          ],
+          "before": {
+            "black": 5,
+            "white": 5,
+            "total": 10
+          },
+          "after": {
+            "black": 6,
+            "white": 2,
+            "total": 8
+          }
+        },
+        {
+          "seq": 16,
+          "branch": "B",
+          "parentSeq": 15,
+          "no": 12,
+          "color": "W",
+          "coord": "Q17",
+          "placed": [
+            53
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 6,
+            "white": 2,
+            "total": 8
+          },
+          "after": {
+            "black": 6,
+            "white": 3,
+            "total": 9
+          }
+        },
+        {
+          "seq": 17,
+          "branch": "B",
+          "parentSeq": 16,
+          "no": 13,
+          "color": "B",
+          "coord": "R16",
+          "placed": [
+            73
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 6,
+            "white": 3,
+            "total": 9
+          },
+          "after": {
+            "black": 7,
+            "white": 3,
+            "total": 10
+          }
+        },
+        {
+          "seq": 18,
+          "branch": "B",
+          "parentSeq": 17,
+          "no": 14,
+          "color": "W",
+          "coord": "P15",
+          "placed": [
+            90
+          ],
+          "removed": [],
+          "removedLabels": [],
+          "groups": [],
+          "groupLabels": [],
+          "before": {
+            "black": 7,
+            "white": 3,
+            "total": 10
+          },
+          "after": {
+            "black": 7,
+            "white": 4,
+            "total": 11
+          }
+        }
+      ]
+    }
+  }
+}

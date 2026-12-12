@@ -1,0 +1,21 @@
+{
+  "name": "go-replay-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "围棋接谱台：原始谱流碎包续读、提子回放、分支祖先溯源与百万手性能基线",
+  "type": "module",
+  "scripts": {
+    "fixtures": "node scripts/build-fixtures.mjs",
+    "stress": "node scripts/build-stress.mjs",
+    "test": "node scripts/build-fixtures.mjs && node scripts/run-checks.mjs",
+    "check": "node scripts/run-checks.mjs",
+    "bench": "node scripts/bench.mjs",
+    "bench:dual": "BENCH_TAG=dual taskset -c 0,1 node scripts/bench.mjs",
+    "serve": "node scripts/serve.mjs",
+    "ui": "node scripts/ui-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

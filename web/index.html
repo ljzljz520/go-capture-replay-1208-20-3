@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>围棋接谱台 · GQR/1 提子回放与断口核查</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-stones"><i class="bs bs-b"></i><i class="bs bs-w"></i></span>
+      <div>
+        <h1>围棋接谱台</h1>
+        <p class="subtitle">GQR/1 原始谱流 · 提子回放 · 断口枚举 · 祖先分支 · 裁判台账核对</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="desk">接谱回放</button>
+      <button class="tab" data-tab="lab">谱流实验室</button>
+      <button class="tab" data-tab="checks">自检 · 40 摆盘</button>
+      <button class="tab" data-tab="perf">性能证据</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ 面板一：接谱回放 ============ -->
+    <section class="panel active" id="panel-desk">
+      <div class="toolbar">
+        <label class="field">
+          <span>样例对局</span>
+          <select id="gameSelect" aria-label="选择样例对局"></select>
+        </label>
+        <div class="branch-tabs" id="branchTabs" role="tablist"></div>
+        <div class="toolbar-spacer"></div>
+        <span class="load-state" id="loadState"></span>
+      </div>
+
+      <div class="desk-grid">
+        <div class="card board-card">
+          <div class="card-head">
+            <h2 id="boardTitle">棋盘</h2>
+            <div class="seg" id="boardModeSeg">
+              <button type="button" data-mode="after" class="seg-btn active">落子后盘面</button>
+              <button type="button" data-mode="before" class="seg-btn">落子前盘面</button>
+            </div>
+          </div>
+          <div class="board-wrap">
+            <div id="boardMount" class="board-mount"></div>
+          </div>
+          <div class="board-options">
+            <label><input type="checkbox" id="optGhost" checked /> 提子虚环</label>
+            <label><input type="checkbox" id="optCoords" checked /> 坐标标记</label>
+            <label><input type="checkbox" id="optLast" checked /> 最后一手标记</label>
+            <span class="coord-readout" id="coordReadout">移动鼠标查看坐标</span>
+          </div>
+          <div class="legend">
+            <span><i class="lg lg-last"></i>最后一手</span>
+            <span><i class="lg lg-ghost-b"></i>被提黑子位</span>
+            <span><i class="lg lg-ghost-w"></i>被提白子位</span>
+            <span><i class="lg lg-next"></i>将落点位（落子前视图）</span>
+          </div>
+        </div>
+
+        <aside class="side-col">
+          <div class="card count-card" id="countCard" aria-live="polite">
+            <div class="count-title">
+              <h2>这手落子前后 · 盘面棋子数</h2>
+              <span class="hand-pill" id="handPill">—</span>
+            </div>
+            <table class="count-table">
+              <thead>
+                <tr><th></th><th>黑棋</th><th>白棋</th><th>合计棋子</th><th>空点</th></tr>
+              </thead>
+              <tbody>
+                <tr class="row-before">
+                  <th>落子前</th>
+                  <td id="cbB">–</td><td id="cbW">–</td><td class="ctotal" id="cbT">–</td><td id="cbE">–</td>
+                </tr>
+                <tr class="row-after">
+                  <th>落子后</th>
+                  <td id="caB">–</td><td id="caW">–</td><td class="ctotal" id="caT">–</td><td id="caE">–</td>
+                </tr>
+                <tr class="row-delta">
+                  <th>本手变化</th>
+                  <td id="cdB">–</td><td id="cdW">–</td><td class="ctotal" id="cdT">–</td><td id="cdE">–</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="count-hint" id="countHint"></p>
+          </div>
+
+          <div class="card hand-card">
+            <h2>当前手记录</h2>
+            <div class="hand-meta">
+              <div class="hm-item"><span>谱内手号</span><strong id="curNo">–</strong></div>
+              <div class="hm-item"><span>行棋方</span><strong id="curColor">–</strong></div>
+              <div class="hm-item"><span>落子坐标</span><strong id="curCoord">–</strong></div>
+              <div class="hm-item"><span>闭合记号</span><strong id="curSeal">–</strong></div>
+            </div>
+            <div class="cap-block">
+              <span class="cap-label">被提棋串：</span>
+              <div id="curCaps" class="cap-badges"></div>
+            </div>
+          </div>
+
+          <div class="card transport-card">
+            <div class="transport">
+              <button class="btn" id="btnFirst" title="第一手（Home）">« 首手</button>
+              <button class="btn" id="btnPrev" title="上一手（←）">◀ 上一手</button>
+              <button class="btn btn-primary" id="btnPlay">▶ 自动播放</button>
+              <button class="btn" id="btnNext" title="下一手（→）">下一手 ▶</button>
+              <button class="btn" id="btnLast" title="最后一手（End）">末手 »</button>
+            </div>
+            <div class="seek-row">
+              <input type="range" id="seek" min="0" max="0" value="0" aria-label="手数进度" />
+              <span id="stepLabel" class="step-label">0 / 0</span>
+            </div>
+            <div class="jump-row">
+              <label>跳转谱内手号
+                <input type="number" id="jumpNo" min="1" step="1" placeholder="手号" />
+              </label>
+              <button class="btn" id="btnJump">跳转到该手</button>
+              <span class="key-hint">快捷键：← → 切换，Home/End 首尾，空格播放</span>
+            </div>
+          </div>
+
+          <div class="card branch-card" id="branchCard" hidden>
+            <h2>同形双旁支 · 祖先决定提子</h2>
+            <p class="branch-note" id="branchNote"></p>
+            <div class="branch-compare" id="branchCompare"></div>
+          </div>
+
+          <div class="card movelist-card">
+            <h2>本轨手序（点击任意一手直接查前后计数）</h2>
+            <ol class="move-list" id="moveList"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 面板二：谱流实验室 ============ -->
+    <section class="panel" id="panel-lab">
+      <div class="lab-grid">
+        <div class="card lab-input">
+          <div class="card-head">
+            <h2>原始谱流文本（GQR/1）</h2>
+            <div class="lab-load">
+              <select id="labGameSelect" aria-label="载入样例谱"></select>
+              <button class="btn" id="labLoad">载入到文本框</button>
+            </div>
+          </div>
+          <textarea id="labText" spellcheck="false" aria-label="GQR 原始谱流"></textarea>
+          <div class="lab-actions">
+            <button class="btn btn-primary" id="labWhole">① 整段读入</button>
+            <button class="btn" id="labChar">② 逐字符碎包续读</button>
+            <label class="chunk-size">固定包长
+              <input type="number" id="chunkSize" min="1" max="4096" value="7" /> 字符/包
+            </label>
+            <button class="btn" id="labChunk">③ 按固定包长打碎续读</button>
+            <button class="btn" id="labCuts">④ 全断口枚举比对</button>
+            <button class="btn" id="labHalf">⑤ 半个坐标守卫</button>
+          </div>
+          <p class="lab-tip">
+            读取器只提交以换行收尾的完整行；切在手号、坐标或闭合记号中间的残片会一直留在缓冲区，
+            盘面不会移动。整段与任意碎包的<b>落子号 / 被提棋串 / 确认次序</b>规范化结果必须逐手相同。
+          </p>
+        </div>
+        <div class="card lab-output">
+          <h2>实验结果</h2>
+          <div id="labResult" class="lab-result">
+            <p class="muted">在左侧载入谱流并点击任意实验按钮，结果将显示在这里。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 面板三：自检与摆盘 ============ -->
+    <section class="panel" id="panel-checks">
+      <div class="card checks-head">
+        <div>
+          <h2>浏览器内全量自检（与 <code>npm test</code> 共用同一核查核心）</h2>
+          <p class="muted">
+            覆盖：4 条谱流共 1,778 个字符断口的两包枚举、逐字符续读、四类记号内部断口、
+            半坐标冻结守卫、40 处实体摆盘逐格 + 双引擎交叉、裁判逐手台账与连续跳转、双旁支祖先、规则边界。
+          </p>
+        </div>
+        <button class="btn btn-primary btn-large" id="btnRunChecks">运行全部自检（92 项）</button>
+      </div>
+      <div id="checksSummary" class="checks-summary muted">尚未在本页运行；也可查看仓库已生成的 <code>reports/verification.json</code>（最近一次 Node 核查 92/92 通过）。</div>
+      <div id="checkGroups" class="check-groups"></div>
+
+      <div class="card layouts-card">
+        <div class="card-head">
+          <h2>40 处实体摆盘记录（逐一核对）</h2>
+          <span class="muted" id="layoutCount"></span>
+        </div>
+        <div class="layout-grid" id="layoutGrid"></div>
+        <div class="layout-detail" id="layoutDetail">点击任意摆盘卡片查看棋子明细与探针预期。</div>
+      </div>
+    </section>
+
+    <!-- ============ 面板四：性能 ============ -->
+    <section class="panel" id="panel-perf">
+      <div class="perf-grid" id="perfGrid">
+        <div class="card"><h2>加载性能报告中…</h2><p class="muted">读取 /reports/bench-report.json 与 bench-report-dual.json</p></div>
+      </div>
+      <div class="card perf-howto">
+        <h2>复现方式（双核量级门槛）</h2>
+        <pre class="code-block">npm run fixtures        # 生成 4 条样例谱与裁判/摆盘记录
+npm run stress         # 生成 150 万手压力谱（约 64 MB，已在 data/stress/）
+npm run bench          # 本机基准：10 秒吃谱门槛 + 切换 P95 &lt; 45ms
+npm run bench:dual     # taskset -c 0,1 绑定两个 CPU 核复现双核量级环境
+npm test               # 重新生成夹具并运行 92 项正确性核查
+npm run serve          # 启动 http://127.0.0.1:8123/ 打开本台</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>围棋接谱台 · 零依赖 Node 22 ESM / 原生 ES 模块浏览器前端</span>
+    <span>GQR/1 自定义谱流格式 · CRC32 手闭合与流闭合 · 检查点重放</span>
+  </footer>
+
+  <script type="module" src="/web/app.mjs"></script>
+</body>
+</html>

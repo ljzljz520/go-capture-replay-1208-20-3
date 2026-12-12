@@ -1,0 +1,226 @@
+{
+  "ok": true,
+  "durationMs": 4191,
+  "browser": "playwright-chromium",
+  "base": "http://127.0.0.1:8137",
+  "totals": {
+    "passed": 42,
+    "checks": 42
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "results": [
+    {
+      "name": "首屏加载 4 个样例对局",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "棋盘 SVG 已渲染棋子",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "棋子渐变填充挂载到本 SVG 渐变定义（不是空心环）",
+      "ok": true,
+      "detail": "{\"ok\":true,\"id\":\"board-grad-41-b\"}"
+    },
+    {
+      "name": "第 1 手落子前计数 0/0/0/361",
+      "ok": true,
+      "detail": "cbT=0 cbE=361"
+    },
+    {
+      "name": "第 1 手落子后计数 黑1/白0/合计1/空360",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切到第 5 手：提子徽章为 B19",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第 5 手落子前 黑2/白2/合计4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第 5 手落子后 黑3/白1/合计4（提 1 子，总数不变）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "白棋变化 -1 标红",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "棋盘显示被提白子虚环",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "最后一手红色标记存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "落子前视图显示将落点提示环",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "落子前视图计数表仍直接展示前后两栏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "→ 键切换到第 6 手",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "← 键回到第 5 手",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "末手按钮到第 10/10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "跳转谱内手号 5 回到提子手",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分支局显示 A/B 旁支标签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同形分叉对照卡可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旁支 B 首手从同形跳出提 D1+E1+F1（3 子串）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旁支 B 首手后计数 黑6/白2/合计8",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旁支 B 轨手序 = 主线 10 + 旁支 4 = 14",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分支棋盘黑白棋子均正确填充渐变",
+      "ok": true,
+      "detail": "{\"stone-black\":\"gradient-ok\",\"stone-white\":\"gradient-ok\"}"
+    },
+    {
+      "name": "旁支 A 首手从同一棋形跳出仅提 A19",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旁支 A 首手后计数 黑6/白4/合计10（与 B 不同）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 轨跳转手号 11 命中 B 祖先的三提（非 A 的 A19）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "40 处实体摆盘卡片全部渲染（含迷你 SVG）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "摆盘卡片点击显示明细与探针表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器内实时运行 runVerification：92/92 通过且无失败行",
+      "ok": true,
+      "detail": "failRows=0"
+    },
+    {
+      "name": "核查汇总动态列出 1,778 个全字符两包切口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "四个核查分组计数齐全",
+      "ok": true,
+      "detail": "31/31 | 40/40 | 17/17 | 4/4"
+    },
+    {
+      "name": "实验室文本框已载入分支谱",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全断口枚举（含四类记号内部断口）全部一致",
+      "ok": true,
+      "detail": "badLines=0"
+    },
+    {
+      "name": "断口偏移 chips 已渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "逐字符碎包续读与整段一致",
+      "ok": true,
+      "detail": "badLines=0"
+    },
+    {
+      "name": "半个坐标守卫通过（残片不解析、盘面冻结、续读一致）",
+      "ok": true,
+      "detail": "守卫结论通过：残片不解析、盘面冻结、续读一致"
+    },
+    {
+      "name": "固定 3 字符包长续读一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "性能面板展示两份报告且双门槛均 PASS",
+      "ok": true,
+      "detail": "passBadges=2"
+    },
+    {
+      "name": "性能面板含双核 taskset 环境信息",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器无未捕获 pageerror",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无关键资源请求失败",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器 console 无错误（favicon 除外）",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "generatedAt": "2026-12-12T06:09:51.856Z"
+}

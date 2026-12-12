@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-12-12T05:41:51.120Z",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "linux",
+    "arch": "arm64",
+    "cpus": 10,
+    "cpuModel": "unknown",
+    "cpusAllowedList": "0-1",
+    "benchTag": "-dual"
+  },
+  "input": {
+    "file": "data/stress/stress-1500000.gqr",
+    "moves": 1500000,
+    "sizeMB": 63.8
+  },
+  "ingestion": {
+    "readFileMs": 134.99,
+    "consumeMs": 5451.67,
+    "endToEndMs": 5586.67,
+    "throughputMovesPerSec": 275145,
+    "gate10s": true,
+    "stats": {
+      "moves": 1500000,
+      "checkpoints": 11719,
+      "checkpointEvery": 128,
+      "totalCaptured": 1467130,
+      "captureHands": 186062,
+      "recordedCapTotal": 1467130,
+      "recordedCapHands": 186062,
+      "finalCounts": {
+        "black": 257,
+        "white": 77
+      }
+    },
+    "checkpointCount": 11719,
+    "checkpointEvery": 128,
+    "randomRebuildChecks": 200
+  },
+  "switching": {
+    "requests": 5000,
+    "gotoOnly": {
+      "n": 5000,
+      "p50Ms": 0.1778,
+      "p95Ms": 1.2446,
+      "p99Ms": 1.9292,
+      "maxMs": 2.7634,
+      "meanMs": 0.4035
+    },
+    "viewPayloadOnly": {
+      "n": 5000,
+      "p50Ms": 0.0004,
+      "p95Ms": 0.001,
+      "p99Ms": 0.0022,
+      "maxMs": 0.185,
+      "meanMs": 0.0006
+    },
+    "gotoPlusViewModel": {
+      "n": 2000,
+      "p50Ms": 0.3087,
+      "p95Ms": 1.842,
+      "p99Ms": 2.867,
+      "maxMs": 13.6923,
+      "meanMs": 0.5917
+    },
+    "gateP95Under45Ms": true
+  },
+  "gate": {
+    "consume1_500_000Under10s": true,
+    "switchP95Under45ms": true,
+    "pass": true
+  }
+}

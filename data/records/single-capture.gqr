@@ -1,0 +1,13 @@
+GQR1
+META|id=single-capture|size=19|kind=single
+H|1|main|0|1|B|A19|-|07cf
+H|2|main|1|2|W|B19|-|670c
+H|3|main|2|3|B|C19|-|0e41
+H|4|main|3|4|W|Q16|-|6e1a
+H|5|main|4|5|B|B18|B19|f884
+H|6|main|5|6|W|D4|-|92a2
+H|7|main|6|7|B|Q17|-|f862
+H|8|main|7|8|W|D5|-|c33b
+H|9|main|8|9|B|R16|-|3d99
+H|10|main|9|10|W|E4|-|9cd7
+END|<<GQR-END>>|4ad59c65
